@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Polaris Sportsman 570</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="quad.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/atv10.jpg">
+
+  <div class="bike-info">
+    <h1>Polaris Sportsman 570</h1>
+
+    <p>1700 грн / день</p>
+    <p>Стан: надійний / утилітарний</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<!-- ІСТОРІЯ -->
+<div class="history">
+  <h3>📖 Історія квадроцикла — Polaris Sportsman 570</h3>
+
+  <p>
+    Polaris Sportsman 570 — це один із найпопулярніших утилітарних квадроциклів у світі,
+    який поєднує простоту, надійність і хорошу прохідність.
+  </p>
+
+  <p>
+    Модель створена для роботи та активного відпочинку: вона легко справляється з болотом,
+    лісовими дорогами, піском і снігом.
+  </p>
+
+  <p>
+    Sportsman 570 має повний привід 4x4, автоматичну трансмісію CVT та незалежну підвіску,
+    що забезпечує комфорт навіть на дуже нерівних трасах.
+  </p>
+
+  <p>
+    В Україні цей квадроцикл цінують як «робочу конячку» — він простий в обслуговуванні,
+    витривалий і добре підходить як для новачків, так і для досвідчених райдерів.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 567 см³, 1-циліндровий, 4-тактний</li>
+    <li>Потужність: ~44 к.с.</li>
+    <li>Привід: 2WD / 4WD</li>
+    <li>Трансмісія: CVT (варіатор)</li>
+    <li>Охолодження: рідинне</li>
+    <li>Підвіска: незалежна</li>
+    <li>Гальма: дискові гідравлічні</li>
+    <li>Вага: ~350 кг</li>
+    <li>Бак: ~17 л</li>
+    <li>Максимальна швидкість: ~85–90 км/год</li>
+  </ul>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🛞 Polaris Sportsman 570
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  });
+
+  alert("Заявка відправлена 🚀");
+  closeModal();
+}
+</script>
+
+</body>
+</html>

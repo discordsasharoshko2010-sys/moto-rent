@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Kovi 250 Lite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/lite250.jpg">
+
+  <div class="bike-info">
+    <h1>Kovi 250 Lite</h1>
+
+    <p>1050 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Kovi 250 Lite
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Kovi 250 Lite</h3>
+
+  <p>
+    Kovi 250 Lite створювався як максимально доступний та легкий ендуро-байк для початківців,
+    які тільки знайомляться з бездоріжжям. Це спрощена версія більш «дорослих» моделей серії Kovi,
+    орієнтована на навчання, прогулянки та легкий оффроуд без зайвої складності в обслуговуванні.
+  </p>
+
+  <p>
+    Головний акцент у цій моделі зроблений на низьку вагу, простоту конструкції та передбачувану поведінку на трасі.
+    Мотоцикл не має агресивного характеру, що робить його дружнім до новачків і зручним у міських умовах.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 223–250 см³, 1-циліндровий, 4-тактний (Zongshen)</li>
+    <li>Потужність: ~16–20 к.с.</li>
+    <li>Крутний момент: ~17–18 Нм</li>
+    <li>Охолодження: повітряне</li>
+    <li>Трансмісія: 5-ступенева механіка</li>
+    <li>Запуск: електростартер + кікстартер</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Підвіска: проста нерегульована або частково регульована</li>
+    <li>Колеса: 21 дюйм (перед), 18 дюймів (зад) — спиці</li>
+    <li>Шини: універсальний ендуро протектор</li>
+    <li>Вага: ~100–108 кг</li>
+    <li>Бак: ~6–7 л</li>
+    <li>Витрата: 2.8 – 3.4 л / 100 км</li>
+    <li>Максимальна швидкість: ~95–105 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Квадроцикли</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- кнопка меню -->
+<div class="menu-btn" onclick="openMenu()">☰</div>
+
+<!-- бокове меню -->
+<div id="sidebar" class="sidebar">
+
+  <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">✖</a>
+
+  <a href="index.html">🏠 Головна</a>
+  <a href="equipment.html">🧥 Екіпіровка</a>
+  <a href="moto.html">🏍 Мотоцикли</a>
+  <a href="quad.html">🛞 Квадроцикли</a>
+  <a href="contacts.html">📞 Контакти</a>
+
+</div>
+
+<header>🛞 Квадроцикли</header>
+<p class="sub">Оренда квадроциклів для бездоріжжя та відпочинку</p>
+<!-- 🔥 КНОПКА -->
+<div style="text-align: center; margin-top: 10px;">
+  <button class="filter-btn-big" onclick="toggleQuadFilter()">
+    🔍 ФІЛЬТР 
+  </class=>
+</div>
+
+<!-- 📦 ПАНЕЛЬ -->
+<div id="quadFilterPanel" class="filter-panel">
+
+  <h3>🧠 Фільтр квадроциклів</h3>
+
+  <!-- 💰 ЦІНА -->
+  <label>💰 Ціна</label>
+
+  <div>Від</div>
+  <input type="range" id="quadPriceMin" min="1000" max="2000" value="1000" oninput="applyQuadFilters()">
+
+  <div>До</div>
+  <input type="range" id="quadPriceMax" min="1000" max="2000" value="2000" oninput="applyQuadFilters()">
+
+  <div id="quadPriceValue">1000 - 2000 грн</div>
+
+  <!-- ⚙️ КУБАТУРА -->
+  <label>⚙️ Кубатура</label>
+
+  <div>Від</div>
+  <input type="range" id="quadCcMin" min="250" max="1000" value="250" oninput="applyQuadFilters()">
+
+  <div>До</div>
+  <input type="range" id="quadCcMax" min="250" max="1000" value="1000" oninput="applyQuadFilters()">
+
+  <div id="quadCcValue">250 - 1000 cc</div>
+
+  <!-- 🏁 ТИП -->
+  <label>🏁 Тип</label>
+  <div class="segmented" id="quadTypeBox">
+    <button class="seg-btn active" onclick="setQuadType('all', this)">Всі</button>
+    <button class="seg-btn" onclick="setQuadType('sport', this)">Спорт</button>
+    <button class="seg-btn" onclick="setQuadType('utility', this)">Утилітарні</button>
+  </div>
+
+  <!-- ⚡ СОРТ -->
+  <label>⚡ Сортування</label>
+  <div class="segmented" id="quadSortBox">
+    <button class="seg-btn" onclick="setQuadSort('low', this)">💸 Дешеві → дорогі</button>
+    <button class="seg-btn" onclick="setQuadSort('high', this)">💎 Дорогі → дешеві</button>
+  </div>
+
+  <button onclick="resetQuadFilters()">♻ Скинути</button>
+
+</div>
+<a href="index.html" class="back">⬅ Назад</a>
+
+<div class="container">
+
+  
+<a class="card quad"
+   href="atv1.html"
+   data-price="1200"
+   data-cc="520"
+   data-type="utility">
+    <img src="images/atv1.jpg">
+    <div class="info">
+      <h2>CFMOTO CFORCE 520</h2>
+      <span>1200 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv2.html"
+   data-price="1000"
+   data-cc="450"
+   data-type="utility">
+    <img src="images/atv2.jpg">
+    <div class="info">
+      <h2>CFMOTO CFORCE 450</h2>
+      <span>1000 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv3.html"
+   data-price="1500"
+   data-cc="650"
+   data-type="sport">
+    <img src="images/atv3.jpg">
+    <div class="info">
+      <h2>BRP Can-Am Outlander</h2>
+      <span>1500 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv4.html"
+   data-price="1300"
+   data-cc="625"
+   data-type="utility">
+    <img src="images/atv4.jpg">
+    <div class="info">
+      <h2>CFMOTO CFORCE 625</h2>
+      <span>1300 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv5.html"
+   data-price="1500"
+   data-cc="800"
+   data-type="utility">
+    <img src="images/atv5.jpg">
+    <div class="info">
+      <h2>CFMOTO CFORCE 800</h2>
+      <span>1500 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv6.html"
+   data-price="1600"
+   data-cc="570"
+   data-type="sport">
+    <img src="images/atv6.jpg">
+    <div class="info">
+      <h2>BRP Can-Am Outlander 570</h2>
+      <span>1600 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv7.html"
+   data-price="1800"
+   data-cc="650"
+   data-type="sport">
+    <img src="images/atv7.jpg">
+    <div class="info">
+      <h2>BRP Can-Am Outlander 650</h2>
+      <span>1800 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv8.html"
+   data-price="2000"
+   data-cc="850"
+   data-type="sport">
+    <img src="images/atv8.jpg">
+    <div class="info">
+      <h2>BRP Can-Am Outlander 850</h2>
+      <span>2000 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv9.html"
+   data-price="1700"
+   data-cc="700"
+   data-type="sport">
+    <img src="images/atv9.jpg">
+    <div class="info">
+      <h2>Yamaha Grizzly 700</h2>
+      <span>1700 грн / день</span>
+    </div>
+</a>
+
+<a class="card quad"
+   href="atv10.html"
+   data-price="1600"
+   data-cc="570"
+   data-type="utility">
+    <img src="images/atv10.jpg">
+    <div class="info">
+      <h2>Polaris Sportsman 570</h2>
+      <span>1600 грн / день</span>
+    </div>
+</a>
+
+</div>
+
+<br><br><br>
+
+<div style="text-align: center; margin-top: 30px;">
+  <a href="moto.html" class="equip-btn-big">🏍 Мотоцикли</a>
+</div>
+
+<br><br><br>
+
+<div style="text-align: center; margin-top: 30px;">
+  <a href="equipment.html" class="equip-btn-big">🧥 ЕКІПІРОВКА</a>
+</div>
+
+
+
+<div class="ask-box">
+
+    
+
+  <h2>❓ Є питання по оренді?</h2>
+
+  <p>Напиши нам і ми допоможемо підібрати техніку.</p>
+
+  <input id="name" type="text" placeholder="Ім’я">
+  <input id="phone" type="text" placeholder="Телефон">
+  <textarea id="question" placeholder="Твоє питання..."></textarea>
+
+  <button onclick="sendQuestion()">Відправити</button>
+
+</div>
+
+<script>
+function openMenu(){
+  document.getElementById("sidebar").style.left = "0";
+}
+
+function closeMenu(){
+  document.getElementById("sidebar").style.left = "-260px";
+}
+</script>
+
+<script>
+function sendQuestion(){
+
+  let name = document.querySelector(".ask-box input:nth-of-type(1)").value;
+  let phone = document.querySelector(".ask-box input:nth-of-type(2)").value;
+  let question = document.querySelector(".ask-box textarea").value;
+
+  if(!name || !phone || !question){
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`❓ НОВЕ ПИТАННЯ
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}
+💬 Питання: ${question}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  });
+
+  alert("Питання відправлено 🚀");
+
+  document.querySelector(".ask-box input:nth-of-type(1)").value = "";
+  document.querySelector(".ask-box input:nth-of-type(2)").value = "";
+  document.querySelector(".ask-box textarea").value = "";
+}
+</script>
+<script>
+
+let quadType = "all";
+let quadSort = "default";
+
+/* OPEN / CLOSE */
+function toggleQuadFilter(){
+  document.getElementById("quadFilterPanel").classList.toggle("show");
+}
+
+/* TYPE */
+function setQuadType(type, btn){
+  quadType = type;
+
+  document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  applyQuadFilters();
+}
+
+/* SORT */
+function setQuadSort(sort, btn){
+  quadSort = sort;
+
+  document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  applyQuadFilters();
+}
+
+/* FILTER */
+function applyQuadFilters(){
+
+  let minPrice = +document.getElementById("quadPriceMin").value;
+  let maxPrice = +document.getElementById("quadPriceMax").value;
+
+  let minCc = +document.getElementById("quadCcMin").value;
+  let maxCc = +document.getElementById("quadCcMax").value;
+
+  document.getElementById("quadPriceValue").innerText =
+    minPrice + " - " + maxPrice + " грн";
+
+  document.getElementById("quadCcValue").innerText =
+    minCc + " - " + maxCc + " cc";
+
+  let cards = document.querySelectorAll(".card.quad");
+
+  cards.forEach(card => {
+
+    let price = +card.dataset.price;
+    let cc = +card.dataset.cc;
+    let type = card.dataset.type;
+
+    let show =
+      price >= minPrice &&
+      price <= maxPrice &&
+      cc >= minCc &&
+      cc <= maxCc &&
+      (quadType === "all" || type === quadType);
+
+    card.style.display = show ? "block" : "none";
+  });
+
+  let container = document.querySelector(".container");
+  let visible = Array.from(cards).filter(c => c.style.display !== "none");
+
+  if(quadSort !== "default"){
+    visible.sort((a,b)=>{
+      return quadSort === "low"
+        ? a.dataset.price - b.dataset.price
+        : b.dataset.price - a.dataset.price;
+    });
+  }
+
+  visible.forEach(v => container.appendChild(v));
+}
+
+/* RESET */
+function resetQuadFilters(){
+  document.getElementById("quadPriceMin").value = 1000;
+  document.getElementById("quadPriceMax").value = 2000;
+
+  document.getElementById("quadCcMin").value = 250;
+  document.getElementById("quadCcMax").value = 1000;
+
+  quadType = "all";
+  quadSort = "default";
+
+  document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+
+  applyQuadFilters();
+}
+</script>
+
+<p class="sub">
+  Quad Rent — це сервіс оренди квадроциклів для активного відпочинку, подорожей та справжнього бездоріжжя.  
+  <br><br>
+  У нас зібрані перевірені моделі різних класів — від легких і маневрених квадроциклів до потужних утилітарних машин для важких умов.  
+  <br><br>
+  Якщо ти хочеш просто покататися — обирай легкі квадроцикли, які прості в керуванні та ідеально підходять для новачків.  
+  <br>
+  Вони дають максимум задоволення без складного досвіду.  
+  <br><br>
+  Для роботи, полювання або поїздок по селу підійдуть утилітарні моделі з повним приводом 4x4.  
+  <br>
+  Вони легко проходять бруд, ями, піщані дороги та лісові стежки.  
+  <br><br>
+  Любителям подорожей ми пропонуємо туристичні квадроцикли з комфортною підвіскою та великою потужністю.  
+  <br>
+  На них можна їхати далеко без втоми навіть по складних маршрутах.  
+  <br><br>
+  Якщо хочеш максимум емоцій — обирай потужні моделі BRP або Yamaha, які дають справжній драйв на будь-якому покритті.  
+  <br>
+  Це варіант для тих, хто любить швидкість і бездоріжжя.  
+  <br><br>
+  Усі квадроцикли проходять технічну перевірку перед орендою та повністю готові до використання.  
+  <br>
+  Вони справні, заправлені та не потребують додаткових витрат.  
+  <br><br>
+  Ми рекомендуємо підбирати квадроцикл під стиль їзди:  
+  <br>
+  легкі — для прогулянок, 4x4 — для роботи, преміум — для подорожей і драйву.  
+  <br><br>
+  Якщо не знаєш, що обрати — ми допоможемо підібрати найкращий варіант під тебе.  
+  <br><br>
+  Quad Rent — це свобода руху без доріг і обмежень.  
+  <br>
+  Обирай квадроцикл, бронюй і вирушай у пригоду 🚀
+</p>
+
+</body>
+</html>

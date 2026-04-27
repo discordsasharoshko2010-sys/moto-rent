@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Shineray XY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/shineray.jpg">
+
+  <div class="bike-info">
+    <h1>Shineray XY</h1>
+
+    <p>750 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Shineray XY
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Shineray XY250GY-6C</h3>
+
+  <p>
+    Серія XY від китайського виробника Shineray створювалася як доступні ендуро-мотоцикли для країн із поганими дорогами та складними умовами експлуатації.
+  </p>
+
+  <p>
+    В Україні модель XY250GY-6C стала дуже популярною завдяки поєднанню ціни, простоти конструкції та реальних позашляхових можливостей.
+  </p>
+
+  <p>
+    Це «чесний» мотоцикл у своєму класі: він достатньо легкий для лісових доріг і стежок, але при цьому має повноцінне оснащення для руху по місту.
+  </p>
+
+  <p>
+    Його часто обирають як перший ендуро, бо він дає можливість без великих витрат спробувати себе у позашляховій їзді.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики (Shineray XY250GY-6C):<br>
+    Двигун: 232 см³, 1-циліндровий, 4-тактний (VJP)<br>
+    Потужність: 18 к.с. при 7000 об/хв<br>
+    Крутний момент: 19.5 Нм при 5500 об/хв<br>
+    Охолодження: повітряне<br>
+    Трансмісія: 5-ступенева механіка<br>
+    Запуск: електростартер / кік-стартер<br>
+    Гальма: дискові передні та задні (гідравліка)<br>
+    Колеса: 21" переднє, 18" заднє<br>
+    Шини: кросові («шашка»)<br>
+    Вага: 134 кг<br>
+    Бак: 13 л<br>
+    Витрата: 3.1 – 3.5 л / 100 км<br>
+    Максимальна швидкість: 115 км/год
+  </p>
+</div>

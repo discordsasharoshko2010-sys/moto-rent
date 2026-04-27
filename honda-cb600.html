@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Honda CB600</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/cb600.jpg">
+
+  <div class="bike-info">
+    <h1>Honda CB600</h1>
+
+    <p>1200 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Honda CB600
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла</h3>
+
+  <p>
+    Серія CB600 Hornet від Honda створювалася як агресивний міський нейкед, що поєднує в собі шалений характер спортбайка та зручність класичного дорожнього мотоцикла.
+    «Шершень» став культовим байком завдяки дефорсованому двигуну від спортивного CBR600, що зробило його одним із найдинамічніших у своєму класі.
+    Головною особливістю моделі є вибухова потужність на високих обертах та легендарна «хондівська» витривалість, здатна витримувати великі пробіги.
+    В Україні Hornet цінують за маневреність у міських умовах, фірмовий звук чотирьох циліндрів та харизматичний дизайн із відкритою рамою.
+  </p>
+
+  <p>
+    ⚙️ <b>Технічні характеристики:</b><br>
+    Двигун: 599 см³, 4-циліндровий, 4-тактний<br>
+    Потужність: 102 к.с. при 12 000 об/хв<br>
+    Крутний момент: 63.5 Нм при 10 500 об/хв<br>
+    Охолодження: рідинне<br>
+    Трансмісія: 6-ступенева механіка<br>
+    Гальма: подвійні дискові передні (296 мм) та дискові задні<br>
+    Колеса: 17 дюймів (литі)<br>
+    Вага: 198 кг<br>
+    Бак: 19 л<br>
+    Витрата: 5.0–6.5 л / 100 км<br>
+    Макс. швидкість: ~230 км/год
+  </p>
+</div>
+</body>
+</html>

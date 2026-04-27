@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Honda PCX 150</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/pcx.jpg">
+
+  <div class="bike-info">
+    <h1>Honda PCX 150</h1>
+
+    <p>950 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Honda PCX 150
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Honda PCX 150</h3>
+
+  <p>
+    Honda PCX з’явилася у 2009 році і одразу змінила уявлення про сучасні міські скутери середнього класу.
+  </p>
+
+  <p>
+    Замість класичного «табуреточного» дизайну Honda зробила витягнутий, плавний силует максі-скутера з низьким центром ваги.
+  </p>
+
+  <p>
+    Назва PCX (Personal Comfort Xaloon) підкреслює концепцію моделі — максимальний персональний комфорт для щоденних поїздок.
+  </p>
+
+  <p>
+    Це один із перших масових скутерів, який отримав систему «старт-стоп», що значно зменшує витрати пального в місті.
+  </p>
+
+  <p>
+    PCX швидко став глобальним бестселером завдяки поєднанню економічності, надійності та сучасних технологій.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики (Honda PCX 150):<br>
+    Двигун: 149–153 см³, 1-циліндровий, 4-тактний (eSP+)<br>
+    Потужність: 13.5 – 15 к.с.<br>
+    Охолодження: рідинне<br>
+    Трансмісія: V-Matic (варіатор)<br>
+    Запуск: електростартер (ACG безшумний пуск)<br>
+    Гальма: передні дискові з ABS, задні барабанні або дискові<br>
+    Колеса: 14 дюймів<br>
+    Вага: 130 кг<br>
+    Бак: 8 л<br>
+    Витрата: 2.1 – 2.4 л / 100 км<br>
+    Максимальна швидкість: 110 – 115 км/год
+  </p>
+</div>

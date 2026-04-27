@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Оренда мото</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+</head>
+
+<body>
+ <!-- кнопка відкриття -->
+<div class="menu-btn" onclick="openMenu()">☰</div>
+
+<!-- бокове меню -->
+<div id="sidebar" class="sidebar">
+
+  <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">✖</a>
+
+  <a href="index.html">🏠 Головна</a>
+  <a href="equipment.html">🧥 Екіпіровка</a>
+  <a href="moto.html">🏍 Мотоцикли</a>
+  <a href="quad.html">🛞 Квадроцикли</a>
+  <a href="contacts.html">📞 Контакти</a>
+
+</div>
+<div class="center">
+
+  <h1>🏍️ Moto Rent</h1>
+  <div class="sub">Оренда мотоциклів, квадроциклів та екіпіровки</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px;">
+
+  <a href="moto.html" class="btn">🏍 Мотоцикли</a>
+
+  <a href="quad.html" class="btn">🛞 Квадроцикли</a>
+
+  <a href="equipment.html" class="btn">🧥 Екіпіровка</a>
+
+  <button class="ask-btn" onclick="openModal()">❓ Задати питання</button>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Задати питання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+    <textarea id="question" placeholder="Ваше питання"></textarea>
+
+    <button onclick="sendQuestion()">Відправити</button>
+
+  </div>
+  
+</div>
+
+<script>
+function openModal(){
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function sendQuestion(){
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let question = document.getElementById("question").value;
+
+  if(!name || !phone || !question){
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`❓ ПИТАННЯ
+👤 ${name}
+📞 ${phone}
+💬 ${question}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.ok){
+      alert("Відправлено 🚀");
+      closeModal();
+    } else {
+      alert("Помилка");
+    }
+  })
+  .catch(()=> alert("Не відправилось ❌"));
+}
+</script>
+<script>
+function openMenu(){
+  document.getElementById("sidebar").style.left = "0";
+}
+
+function closeMenu(){
+  document.getElementById("sidebar").style.left = "-260px";
+}
+</script>
+
+</body>
+</html>

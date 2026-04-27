@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Lifan KPS250</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/kps250.jpg">
+
+  <div class="bike-info">
+    <h1>Lifan KPS250</h1>
+
+    <p>950 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Lifan KPS250
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Lifan KPS 250</h3>
+
+  <p>
+    Серія KPS від Lifan створювалася як лінійка сучасних міських нейкедів, що поєднують агресивний дизайн і доступність.
+    KPS250 став важливим кроком для бренду, оскільки отримав оновлену платформу з акцентом на динаміку та керованість.
+    Це мотоцикл для міста, який намагається дати відчуття «дорослого» нейкеда у доступному класі.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 249 см³, 1-циліндровий, 4-тактний (NRF)</li>
+    <li>Потужність: 24 к.с. при 9000 об/хв</li>
+    <li>Крутний момент: 22 Нм при 7000 об/хв</li>
+    <li>Охолодження: рідинне</li>
+    <li>Трансмісія: 6-ступенева механіка</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Вага: 154 кг</li>
+    <li>Бак: 13 л</li>
+    <li>Витрата: 2.8 – 3.2 л / 100 км</li>
+    <li>Максимальна швидкість: ~145 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

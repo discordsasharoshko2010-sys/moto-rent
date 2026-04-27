@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>BSE J5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/j5.jpg">
+
+  <div class="bike-info">
+    <h1>BSE J5</h1>
+
+    <p>1000 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 BSE J5
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — BSE J5 Enduro</h3>
+
+  <p>
+    Серія J5 від BSE створювалася як професійна лінійка ендуро, що стоїть на щабель вище аматорських моделей, пропонуючи потужність та геометрію справжнього спортивного снаряда.
+  </p>
+
+  <p>
+    BSE J5 став одним із найпопулярніших «китайців» середнього цінового сегмента завдяки поєднанню легкого алюмінієвого шасі та продуктивного двигуна з рідинним охолодженням.
+  </p>
+
+  <p>
+    Головною особливістю моделі є двигун Zongshen ZS177 (NC250) — легендарний 4-клапанний агрегат із водяним охолодженням. Цей мотор забезпечує значно вищу потужність та ресурс порівняно з повітряними аналогами, дозволяючи впевнено штурмувати круті підйоми та не боятися перегріву в затяжних пісках.
+  </p>
+
+  <p>
+    Доповнює картину повністю регульована підвіска, яка дозволяє налаштувати байк під будь-який тип траси.
+  </p>
+
+  <p>
+    В Україні цей мотоцикл цінують за його «спортивні амбіції»: це вже не просто прогулянковий варіант, а повноцінний інструмент для хард-ендуро, який витримує серйозні навантаження та агресивну експлуатацію.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 249.6 см³, 1-циліндровий, 4-тактний (NC250/177MM)</li>
+    <li>Потужність: 26 – 27 к.с. при 9000 об/хв</li>
+    <li>Крутний момент: 23 Нм при 7000 об/хв</li>
+    <li>Охолодження: рідинне (водяне) з двома радіаторами</li>
+    <li>Трансмісія: 6-ступенева механіка</li>
+    <li>Запуск: електростартер та кікстартер</li>
+    <li>Гальма: дискові передні та задні з армованими шлангами</li>
+    <li>Колеса: 21" (перед), 18" (зад) — алюмінієві ободи</li>
+    <li>Шини: 80/100-21 (перед), 110/90-18 (зад) — кросова гума</li>
+    <li>Вага: 115 – 118 кг (суха)</li>
+    <li>Бак: 6.5 л</li>
+    <li>Витрата: 3.5 – 4.2 л / 100 км</li>
+    <li>Максимальна швидкість: ~125 – 130 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

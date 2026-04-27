@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Lifan KP200</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/lifan.jpg">
+
+  <div class="bike-info">
+    <h1>Lifan KP200</h1>
+
+    <p>800 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Lifan KP200
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Lifan KP200</h3>
+
+  <p>
+    Серія KP (King Power) від Lifan створювалася як лінійка сучасних стріт-байків,
+    що можуть конкурувати з дорожчими японськими мотоциклами.
+  </p>
+
+  <p>
+    KP200 став розвитком моделі KP150 і отримав більш потужний та сучасний двигун.
+  </p>
+
+  <p>
+    Головною особливістю стала рідинна система охолодження, яка дозволяє впевнено їхати навіть на довгих дистанціях без перегріву.
+  </p>
+
+  <p>
+    В Україні цей мотоцикл часто називають «Ірокез» і цінують за витривалість та стабільну роботу в різних умовах.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики:<br>
+    Двигун: 198 см³, 1-циліндровий, 4-тактний (NBF2)<br>
+    Потужність: 18 к.с. при 8000 об/хв<br>
+    Крутний момент: 17.5 Нм при 6500 об/хв<br>
+    Охолодження: рідинне (водяне) з радіатором<br>
+    Трансмісія: 6-ступенева механіка<br>
+    Запуск: електростартер<br>
+    Гальма: дискові передні та задні<br>
+    Колеса: 17 дюймів (литі)<br>
+    Шини: 90/90-17 (перед), 120/80-17 (зад)<br>
+    Вага: 140 кг<br>
+    Бак: 13 л<br>
+    Витрата: 2.6 – 2.9 л / 100 км<br>
+    Максимальна швидкість: 127 км/год
+  </p>
+</div>

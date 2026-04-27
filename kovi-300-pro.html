@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Kovi 300 Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/pro300.jpg">
+
+  <div class="bike-info">
+    <h1>Kovi 300 Pro</h1>
+
+    <p>1100 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Kovi 300 Pro
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Kovi 300 Pro</h3>
+
+  <p>
+    Kovi 300 Pro створювався як більш потужна та витривала версія середньокубатурних ендуро,
+    орієнтована на активне бездоріжжя, тренування та аматорські змагання.
+    Це мотоцикл, який займає проміжну позицію між легкими навчальними моделями та повноцінними спортивними ендуро.
+  </p>
+
+  <p>
+    Завдяки більшому об’єму двигуна та покращеній підвісці, Kovi 300 Pro краще тримає тягу на складних ділянках,
+    дозволяючи впевненіше долати підйоми, кам’янисті траси та довгі лісові маршрути.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 300 см³, 1-циліндровий, 4-тактний (Zongshen / NC300 залежно від версії)</li>
+    <li>Потужність: ~24–27 к.с.</li>
+    <li>Крутний момент: ~22–25 Нм</li>
+    <li>Охолодження: рідинне</li>
+    <li>Трансмісія: 6-ступенева механіка</li>
+    <li>Запуск: електростартер + кікстартер</li>
+    <li>Гальма: дискові передні та задні з гідравлікою</li>
+    <li>Підвіска: посилена, часто повністю регульована (перед/зад)</li>
+    <li>Колеса: 21 дюйм (перед), 18 дюймів (зад) — спиці</li>
+    <li>Шини: агресивний крос/ендуро протектор</li>
+    <li>Вага: ~112–118 кг</li>
+    <li>Бак: ~7–9 л</li>
+    <li>Витрата: 3.2 – 3.8 л / 100 км</li>
+    <li>Максимальна швидкість: ~120–130 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

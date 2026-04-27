@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Заявки</title>
+</head>
+<body style="font-family: Arial; background:#111; color:white; padding:20px;">
+
+<h1>📋 Мої заявки</h1>
+
+<div id="list"></div>
+
+<script>
+let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+let list = document.getElementById("list");
+
+if (bookings.length === 0) {
+  list.innerHTML = "Немає заявок";
+} else {
+  bookings.forEach(b => {
+    let div = document.createElement("div");
+    div.style.marginBottom = "15px";
+    div.innerHTML = `
+      <b>${b.name}</b><br>
+      ${b.phone}<br>
+      ${b.bike}<br>
+      ${b.date}
+      <hr>
+    `;
+    list.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>

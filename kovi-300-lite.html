@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Kovi 300 Lite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/lite300.jpg">
+
+  <div class="bike-info">
+    <h1>Kovi 300 Lite</h1>
+
+    <p>1100 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Kovi 300 Lite
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Kovi 300 Lite</h3>
+
+  <p>
+    Kovi 300 Lite створювався як полегшена та більш доступна версія середньокубатурного ендуро,
+    орієнтована на райдерів, яким потрібна тяга 300-кубового двигуна, але без складної спортивної конфігурації.
+    Це універсальний мотоцикл для лісових маршрутів, ґрунтових доріг і навчання більш агресивному ендуро.
+  </p>
+
+  <p>
+    На відміну від версій Pro, модель Lite має простішу підвіску та більш «м’який» характер,
+    що робить її дружньою для менш досвідчених райдерів, але при цьому достатньо потужною для впевненого оффроуду.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 300 см³, 1-циліндровий, 4-тактний (Zongshen / NC300 залежно від версії)</li>
+    <li>Потужність: ~22–25 к.с.</li>
+    <li>Крутний момент: ~21–23 Нм</li>
+    <li>Охолодження: рідинне</li>
+    <li>Трансмісія: 6-ступенева механіка</li>
+    <li>Запуск: електростартер</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Підвіска: спрощена, частково регульована</li>
+    <li>Колеса: 21 дюйм (перед), 18 дюймів (зад) — спиці</li>
+    <li>Шини: універсальний або кросовий протектор</li>
+    <li>Вага: ~108–115 кг</li>
+    <li>Бак: ~7–9 л</li>
+    <li>Витрата: 3.2 – 3.7 л / 100 км</li>
+    <li>Максимальна швидкість: ~115–125 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

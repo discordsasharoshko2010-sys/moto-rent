@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Honda CBR1000</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/sbr1000.jpg">
+
+  <div class="bike-info">
+    <h1>Honda CBR1000</h1>
+
+    <p>1500 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Honda CBR1000
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла</h3>
+
+  <p>
+    Серія CBR1000 від Honda створювалася як флагманський супербайк, що втілює філософію «Total Control» (повний контроль),
+    де потужність завжди поєднується з ідеальною керованістю.
+    CBR1000RR Fireblade став гідним наступником легендарної серії 900-кубових «Блейдів», піднявши планку швидкості та технологій на новий рівень.
+    Головною особливістю моделі є її неймовірна ергономіка та збалансованість: попри величезну потужність,
+    байк залишається передбачуваним і легким у керуванні.
+    В Україні цей мотоцикл вважається еталоном якості та надійності серед супербайків.
+  </p>
+
+  <p>
+    ⚙️ <b>Технічні характеристики:</b><br>
+    Двигун: 999 см³, 4-циліндровий, 4-тактний<br>
+    Потужність: 189–217 к.с. (залежно від року випуску)<br>
+    Крутний момент: 113–116 Нм<br>
+    Охолодження: рідинне<br>
+    Трансмісія: 6-ступенева механіка (опційно з квікшифтером)<br>
+    Гальма: подвійні дискові передні (320–330 мм) з радіальними супортами<br>
+    Колеса: 17 дюймів (литі)<br>
+    Вага: 196–201 кг<br>
+    Бак: 16.2 л<br>
+    Витрата: ~6.5–8.0 л / 100 км<br>
+    Макс. швидкість: 299 км/год (обмежена електронікою)
+  </p>
+</div>
+</body>
+</html>

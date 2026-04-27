@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>BMW S1000RR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/s1000rr.jpg">
+
+  <div class="bike-info">
+    <h1>BMW S1000RR</h1>
+
+    <p>1600 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 BMW S1000RR
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла</h3>
+
+  <p>
+    Серія S1000RR від BMW створювалася як технологічний прорив, що миттєво змінив правила гри
+    в класі супербайків, посунувши багаторічних японських лідерів.
+  </p>
+
+  <p>
+    «RR» став першим серійним мотоциклом, який приніс технології «розумної» електроніки та неймовірну потужність у маси,
+    зробивши німецький бренд домінуючим на треках та дорогах.
+  </p>
+
+  <p>
+    Головною особливістю сучасних поколінь є система ShiftCam (зміна фаз газорозподілу), яка дозволяє двигуну бути
+    еластичним на низьких обертах і видавати вибухову потужність на верхах.
+    Асиметричний дизайн (у минулих роках) та ідеально налаштована аеродинаміка з вінглетами роблять його одним із найшвидших байків у світі.
+  </p>
+
+  <p>
+    В Україні цей мотоцикл цінують за преміальну якість, найкращу в класі електроніку (ABS Pro, Dynamic Traction Control)
+    та статус справжнього «короля» серед літрів.
+  </p>
+
+  <h4>⚙️ Технічні характеристики (сучасне покоління):</h4>
+
+  <p>Двигун: 999 см³, 4-циліндровий, 4-тактний (ShiftCam)</p>
+  <p>Потужність: 210 к.с. при 13 750 об/хв</p>
+  <p>Крутний момент: 113 Нм при 11 000 об/хв</p>
+  <p>Охолодження: рідинне (водяно-масляне)</p>
+  <p>Трансмісія: 6-ступенева з двостороннім квікшифтером</p>
+  <p>Запуск: електростартер</p>
+  <p>Гальма: подвійні дискові передні (320 мм) з радіальними супортами M-типу</p>
+  <p>Колеса: 17 дюймів (литі або карбонові в M-пакеті)</p>
+  <p>Шини: 120/70-17 (перед), 190/55-17 (зад)</p>
+  <p>Вага: 197 кг (споряджена)</p>
+  <p>Бак: 16.5 л</p>
+  <p>Витрата: ~6.4 л / 100 км</p>
+  <p>Максимальна швидкість: 303+ км/год</p>
+</div>
+</body>
+</html>

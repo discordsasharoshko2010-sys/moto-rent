@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Harley Davidson</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/harley.jpg">
+
+  <div class="bike-info">
+    <h1>Harley Davidson</h1>
+
+    <p>1500 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Harley Davidson
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Harley-Davidson Sportster S</h3>
+
+  <p>
+    У 2021 році Harley-Davidson повністю оновив свою легендарну лінійку Sportster,
+    створивши абсолютно новий підхід до класичного боббера.
+  </p>
+
+  <p>
+    Sportster S став радикальним переосмисленням серії — це вже не спокійний круїзер,
+    а агресивний сучасний «пауер-боббер».
+  </p>
+
+  <p>
+    Мотоцикл отримав двигун від моделі Pan America, що одразу підняло його на рівень сучасних потужних байків.
+  </p>
+
+  <p>
+    Дизайн став футуристичним: високий вихлоп, широченні шини та масивна геометрія створюють вигляд кастомного мотоцикла прямо з заводу.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики:<br>
+    Двигун: 1250 см³, Revolution Max 1250T (V-Twin)<br>
+    Потужність: 121 к.с. при 7500 об/хв<br>
+    Крутний момент: 125 Нм<br>
+    Охолодження: рідинне<br>
+    Трансмісія: 6-ступенева механіка<br>
+    Привід: ремінь<br>
+    Гальма: Brembo (передній диск 320 мм) + ABS<br>
+    Вага: 228 кг<br>
+    Бак: 11.8 л<br>
+    Витрата: ~5.1 л / 100 км<br>
+    Максимальна швидкість: 220+ км/год
+  </p>
+</div>

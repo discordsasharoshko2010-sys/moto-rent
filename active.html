@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Viper Active 110</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/active.jpg">
+
+  <div class="bike-info">
+    <h1>Viper Active 110</h1>
+
+    <p>600 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Viper Active 110
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Viper Active</h3>
+
+  <p>
+    Viper Active — це один з найпопулярніших апаратів в Україні, який поєднує прохідність мопеда та зручність скутера.
+    Ідеальний варіант для міста і села.
+  </p>
+
+  <p>
+    Це вибір для тих, хто хоче їздити м’яко, не боятися ям і виглядати сучасно.
+  </p>
+
+  <p>
+    🔥 Чим він відрізняється від Дельти:<br>
+    • Пластиковий обвіс — захищає від бруду, води та вітру<br>
+    • Напівавтоматична коробка (без ручки щеплення)<br>
+    • Литі диски замість спиць<br>
+    • Дискове переднє гальмо — значно краще гальмування<br>
+    • М’якша підвіска — комфортніше на ямах
+  </p>
+
+  <p>
+    ⚙️ Технічна частина:<br>
+    Двигун: 110 кубів, 4-тактний<br>
+    Витрата: 2.2 – 2.5 л / 100 км<br>
+    Ресурс: 20–30 тис. км без капремонту<br>
+    Вантажопідйомність: до 150 кг<br>
+    Додатково: кошик між ногами + багажник під сидінням
+  </p>
+</div>

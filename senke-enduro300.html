@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Senke Enduro 300</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/end300.jpg">
+
+  <div class="bike-info">
+    <h1>Senke Enduro 300</h1>
+
+    <p>1050 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Senke Enduro 300
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Senke Enduro 300</h3>
+
+  <p>
+    Senke Enduro 300 створювався як доступний повнорозмірний ендуро-мотоцикл для райдерів,
+    які хочуть отримати більш потужну альтернативу 250-кубовим моделям без значного ускладнення конструкції.
+    Це типовий представник китайського dual-sport сегмента з акцентом на простоту та ремонтопридатність.
+  </p>
+
+  <p>
+    Модель орієнтована на змішану експлуатацію: лісові маршрути, ґрунтові дороги, сільську місцевість
+    та помірне міське використання. Завдяки збільшеному об’єму двигуна Enduro 300 краще тягне на низах
+    і впевненіше почувається на підйомах у порівнянні з молодшими 250-кубовими аналогами.
+  </p>
+
+  <p>
+    Головною особливістю мотоцикла є одноциліндровий двигун повітряного або масляно-повітряного охолодження
+    (Zongshen 174MN / 177MM залежно від версії). Він забезпечує стабільну тягу, просту конструкцію
+    та високу живучість у складних умовах. У поєднанні з класичною сталевою рамою та довгохідною підвіскою
+    мотоцикл добре справляється з нерівностями та базовими елементами оффроуду.
+  </p>
+
+  <p>
+    В Україні Senke Enduro 300 цінують як «робочий» ендуро середнього класу: він доступний у покупці,
+    недорогий в обслуговуванні та підходить як для навчання, так і для регулярних виїздів у ліс чи гори.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 270–300 см³, 1-циліндровий, 4-тактний (Zongshen 174MN / 177MM)</li>
+    <li>Потужність: ~20 – 25 к.с.</li>
+    <li>Крутний момент: ~20 – 23 Нм</li>
+    <li>Охолодження: повітряне або масляно-повітряне</li>
+    <li>Трансмісія: 5- або 6-ступенева механіка (залежно від версії)</li>
+    <li>Запуск: електростартер + кікстартер</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Колеса: 21" / 18" — спиці</li>
+    <li>Вага: ~120 – 130 кг</li>
+    <li>Бак: ~8 – 10 л</li>
+    <li>Витрата: ~3.2 – 3.8 л / 100 км</li>
+    <li>Максимальна швидкість: ~110 – 120 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Kayo K1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/k1.jpg">
+
+  <div class="bike-info">
+    <h1>Kayo K1</h1>
+
+    <p>950 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Kayo K1
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Kayo K1 Enduro</h3>
+
+  <p>
+    Серія K1 від Kayo створювалася як максимально простий та доступний ендуро-байк для новачків.
+    Це модель, яка орієнтована на навчання їзді по бездоріжжю та спокійні поїздки вихідного дня без складного обслуговування.
+    K1 є «вхідним рівнем» у світ ендуро і відрізняється дружнім характером.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 233–250 см³, 1-циліндровий, 4-тактний</li>
+    <li>Потужність: 16.5 – 21 к.с.</li>
+    <li>Крутний момент: 17.5 Нм</li>
+    <li>Охолодження: повітряне</li>
+    <li>Трансмісія: 5-ступенева механіка</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Вага: ~105 кг</li>
+    <li>Бак: 6.7 л</li>
+    <li>Витрата: 2.5 – 3.2 л / 100 км</li>
+    <li>Максимальна швидкість: ~100–105 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

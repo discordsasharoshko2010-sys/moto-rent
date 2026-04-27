@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Aprilia Tuono 660</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/tuono660.jpg">
+
+  <div class="bike-info">
+    <h1>Aprilia Tuono 660</h1>
+
+    <p>1250 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Aprilia Tuono 660
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла Aprilia Tuono 660</h3>
+
+  <p>
+    Серія Tuono від Aprilia створювалася як лінійка «роздягнених» супербайків,
+    де комфортна посадка нейкеда поєднується з шаленою продуктивністю та електронікою топових гоночних моделей.
+  </p>
+
+  <p>
+    Tuono 660 став ідеальним втіленням концепції середньовагового байка: він легший за літрові моделі,
+    але набагато технологічніший за більшість конкурентів у своєму класі.
+  </p>
+
+  <p>
+    Головною особливістю моделі є її співвідношення потужності до ваги та сучасний пакет електроніки APRC
+    (Aprilia Performance Ride Control). Сюди входять трекшн-контроль, вілі-контроль, круїз-контроль та режими їзди,
+    що робить його одним із найбезпечніших і найслухняніших байків у класі.
+  </p>
+
+  <p>
+    В Україні цей мотоцикл цінують за преміальний італійський дизайн з фірмовою LED-оптикою,
+    емоційний звук двигуна та універсальність — він однаково добре підходить як для міста, так і для трек-днів.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <p>Двигун: 659 см³, 2-циліндровий, рядний, 4-тактний</p>
+  <p>Потужність: 95 к.с. при 10 500 об/хв</p>
+  <p>Крутний момент: 67 Нм при 8500 об/хв</p>
+  <p>Охолодження: рідинне</p>
+  <p>Трансмісія: 6-ступенева механіка</p>
+  <p>Запуск: електростартер</p>
+  <p>Гальма: подвійні дискові передні (320 мм) Brembo з радіальними супортами</p>
+  <p>Колеса: 17 дюймів (литі)</p>
+  <p>Шини: 120/70-17 (перед), 180/55-17 (зад)</p>
+  <p>Вага: 183 кг (споряджена)</p>
+  <p>Бак: 15 л</p>
+  <p>Витрата: ~4.9 л / 100 км</p>
+  <p>Максимальна швидкість: ~230 км/год</p>
+</div>
+</body>
+</html>

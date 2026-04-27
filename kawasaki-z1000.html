@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Kawasaki Z1000</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/z1000.jpg">
+
+  <div class="bike-info">
+    <h1>Kawasaki Z1000</h1>
+
+    <p>1600 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Kawasaki Z1000
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла</h3>
+
+  <p>
+    Серія Z1000 від Kawasaki створювалася як топовий літровий нейкед, що втілює філософію «Sugomi» —
+    поєднання хижого дизайну, агресивної пози та вибухової енергії.
+    Z1000 став іконою серед стріт-файтерів завдяки мускулистому вигляду, масивному вихлопу та «дикому» характеру.
+    Головною особливістю є двигун із потужною тягою на низьких та середніх обертах, орієнтований на миттєве прискорення в місті.
+    В Україні цей байк цінують за агресивну харизму та статус одного з найвпізнаваніших літрових нейкедів.
+  </p>
+
+  <p>
+    ⚙️ <b>Технічні характеристики:</b><br>
+    Двигун: 1043 см³, 4-циліндровий, 4-тактний<br>
+    Потужність: 142 к.с. при 10 000 об/хв<br>
+    Крутний момент: 111 Нм при 7300 об/хв<br>
+    Охолодження: рідинне<br>
+    Трансмісія: 6-ступенева механіка<br>
+    Гальма: подвійні дискові передні (310 мм) з моноблочними супортами та дискові задні<br>
+    Колеса: 17 дюймів (литі)<br>
+    Вага: 221 кг<br>
+    Бак: 17 л<br>
+    Витрата: 6.0–7.5 л / 100 км<br>
+    Макс. швидкість: ~250–260 км/год
+  </p>
+</div>
+</body>
+</html>

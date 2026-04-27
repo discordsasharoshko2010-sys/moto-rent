@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Senke SK250</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/sk250.jpg">
+
+  <div class="bike-info">
+    <h1>Senke SK250</h1>
+
+    <p>1000 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Senke SK250
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Senke SK250</h3>
+
+  <p>
+    Senke SK250 створювався як доступний універсальний ендуро-мотоцикл для аматорського бездоріжжя,
+    навчання та щоденного використання на змішаних покриттях. Це класичний представник китайських
+    dual-sport моделей, орієнтований на простоту конструкції та невибагливість в обслуговуванні.
+  </p>
+
+  <p>
+    Мотоцикл займає нішу «вхідного повнорозмірного ендуро»: він значно серйозніший за пітбайки,
+    але при цьому залишається легким, ремонтопридатним і доступним за ціною. Його часто обирають
+    як перший мотоцикл для лісових поїздок, сільських маршрутів та легкого оффроуду.
+  </p>
+
+  <p>
+    Головною особливістю Senke SK250 є простий і надійний одноциліндровий двигун повітряного
+    охолодження (сімейства Zongshen 166FMM/172FMM залежно від версії). Така конструкція забезпечує
+    стабільну тягу на низьких і середніх обертах та високу ремонтопридатність навіть у польових умовах.
+    Легка сталева рама та класична підвіска дозволяють впевнено рухатися по ґрунтових дорогах і лісових трасах.
+  </p>
+
+  <p>
+    В Україні цей мотоцикл цінують за простоту, дешеве обслуговування та «невибагливий характер».
+    Це робоча техніка для тих, хто хоче почати їздити бездоріжжям без великих витрат і складної електроніки.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 223–250 см³, 1-циліндровий, 4-тактний (Zongshen 166FMM / 172FMM)</li>
+    <li>Потужність: ~16 – 21 к.с. (залежно від версії)</li>
+    <li>Крутний момент: ~17 – 18 Нм</li>
+    <li>Охолодження: повітряне</li>
+    <li>Трансмісія: 5-ступенева механіка</li>
+    <li>Запуск: електростартер + кікстартер (залежно від комплектації)</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Колеса: 21" / 18" — спиці</li>
+    <li>Вага: ~105 – 115 кг (суха/споряджена)</li>
+    <li>Бак: ~6 – 10 л</li>
+    <li>Витрата: ~3.0 – 3.5 л / 100 км</li>
+    <li>Максимальна швидкість: ~100 – 110 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

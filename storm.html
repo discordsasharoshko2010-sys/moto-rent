@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Viper Storm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/storm.jpg">
+
+  <div class="bike-info">
+    <h1>Viper Storm</h1>
+
+    <p>800 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Viper Storm
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Viper Storm 150</h3>
+
+  <p>
+    Viper Storm з’явився як доступна альтернатива дорогим японським максі-скутерам і швидко зайняв свою нішу на ринку.
+  </p>
+
+  <p>
+    Його дизайн був натхненний популярними азіатськими моделями і виявився настільки вдалим, що модель випускається вже понад 15 років майже без змін.
+  </p>
+
+  <p>
+    Storm став популярним завдяки великим габаритам, завдяки чому на ньому комфортно їздити навіть удвох дорослим людям.
+  </p>
+
+  <p>
+    Простий і надійний двигун робить його зручним у ремонті — більшість обслуговування можна виконати навіть у звичайному гаражі.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики (Viper Storm 150):<br>
+    Двигун: 150 см³, 1-циліндровий, 4-тактний (157QMJ)<br>
+    Потужність: 9.5 к.с. при 7500 об/хв<br>
+    Охолодження: примусове повітряне<br>
+    Трансмісія: варіатор (автомат)<br>
+    Запуск: електростартер / кік-стартер<br>
+    Гальма: передні дискові, задні барабанні (інколи дискові)<br>
+    Колеса: 13 дюймів<br>
+    Вага: 109 кг<br>
+    Бак: 6 л<br>
+    Витрата: 2.9 – 3.5 л / 100 км<br>
+    Максимальна швидкість: 100 – 110 км/год
+  </p>
+</div>

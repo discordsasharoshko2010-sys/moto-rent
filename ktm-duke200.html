@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>KTM Duke 200</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/duke200.jpg">
+
+  <div class="bike-info">
+    <h1>KTM Duke 200</h1>
+
+    <p>1000 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 KTM Duke 200
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла KTM Duke 200</h3>
+
+Серія Duke від KTM створювалася як лінійка радикальних нейкедів під гаслом «Ready to Race», що пропонують вибухову динаміку та найкраще в класі співвідношення потужності до ваги.  
+Duke 200 став ідеальним кроком для тих, кому вже мало 125-кубових моделей, але потрібен легкий та надзвичайно спритний мотоцикл для агресивного міського водіння.  
+Головною особливістю моделі є її «хуліганський» характер: короткі передачі та миттєвий відгук на газ дозволяють байку прискорюватися значно динамічніше, ніж очікуєш від 200 кубів. Легка ґратчаста рама (Trellis) забезпечує гостру керованість, яку порівнюють з велосипедною.  
+В Україні цей мотоцикл цінують за преміальні компоненти (підвіска WP, гальма ByBre), сучасний дизайн та здатність перетворювати звичайну поїздку на роботу в справжню розвагу.
+
+⚙️ Технічні характеристики:  
+Двигун: 199.5 см³, 1-циліндровий, 4-тактний (DOHC)  
+Потужність: 25 - 26 к.с. при 10 000 об/хв  
+Крутний момент: 19.5 Нм при 8000 об/хв  
+Охолодження: рідинне  
+Трансмісія: 6-ступенева механіка  
+Запуск: електростартер  
+Гальма: дисковий передній (300 мм) та задній (230 мм)  
+Колеса: 17 дюймів (литі)  
+Шини: 110/70-17 (перед), 150/60-17 (зад)  
+Вага: ~140-148 кг  
+Бак: 11 - 13.5 л  
+Витрата: 2.8 – 3.2 л / 100 км  
+Максимальна швидкість: ~135 – 140 км/год  
+
+</div>
+</body>
+</html>

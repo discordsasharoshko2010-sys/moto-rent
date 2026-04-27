@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Honda CBR600</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/sbr600.jpg">
+
+  <div class="bike-info">
+    <h1>Honda CBR600</h1>
+
+    <p>1300 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Honda CBR600
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла</h3>
+
+  <p>
+    Серія CBR600 від Honda створювалася як ідеальний баланс між спортивною потужністю та комфортом для щоденних поїздок,
+    ставши одним із найбільш універсальних байків у своєму класі.
+    Модель пройшла шлях від комфортного дорожнього F-серії до безкомпромісного трекового RR, що десятиліттями домінував у чемпіонатах Supersport.
+    Головною особливістю лінійки CBR600 є легендарна надійність Honda та прогнозованість: мотоцикл настільки збалансований,
+    що дозволяє райдеру почуватися впевнено як на гоночному треку, так і в міському трафіку.
+    В Україні цей байк цінують за «дружній» характер, плавну роботу двигуна та високу якість збірки.
+  </p>
+
+  <p>
+    ⚙️ <b>Технічні характеристики:</b><br>
+    Двигун: 599 см³, 4-циліндровий, 4-тактний<br>
+    Потужність: 121 к.с. при 14 250 об/хв<br>
+    Крутний момент: 64 Нм при 11 500 об/хв<br>
+    Охолодження: рідинне<br>
+    Трансмісія: 6-ступенева механіка<br>
+    Гальма: подвійні дискові передні (310 мм) з радіальними супортами<br>
+    Колеса: 17 дюймів (литі)<br>
+    Вага: 193 кг<br>
+    Бак: 18 л<br>
+    Витрата: ~5.5–6.5 л / 100 км<br>
+    Макс. швидкість: ~265 км/год
+  </p>
+</div>
+</body>
+</html>

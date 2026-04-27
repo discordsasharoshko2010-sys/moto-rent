@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>CFMOTO CFORCE 450</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="quad.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/atv2.jpg">
+
+  <div class="bike-info">
+    <h1>CFMOTO CFORCE 450</h1>
+
+    <p>1000 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<!-- ІСТОРІЯ -->
+<div class="history">
+  <h3>📖 Історія квадроцикла — CFMOTO CFORCE 450</h3>
+
+  <p>
+    CFMOTO CFORCE 450 — це компактний і універсальний квадроцикл, створений для тих, хто хоче отримати максимум можливостей у середньому класі.
+    Він є спрощеною, але дуже надійною версією старших моделей бренду.
+  </p>
+
+  <p>
+    Модель отримала повний привід 4x4 з підключенням переднього моста, що дозволяє легко долати бруд, пісок, сніг та лісові дороги.
+    Завдяки невеликій вазі квадроцикл залишається дуже маневреним.
+  </p>
+
+  <p>
+    CFORCE 450 має незалежну підвіску, міцну раму та хороший кліренс, що робить його ідеальним для активного відпочинку та туристичних поїздок.
+    Також присутня лебідка та багажні платформи для спорядження.
+  </p>
+
+  <p>
+    В Україні його цінують за простоту, економічність та надійність — це один із найкращих варіантів для старту в світі квадроциклів.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 400–450 см³, 1-циліндровий, 4-тактний</li>
+    <li>Потужність: ~31 к.с.</li>
+    <li>Привід: 2WD / 4WD</li>
+    <li>Трансмісія: CVT (варіатор)</li>
+    <li>Охолодження: рідинне</li>
+    <li>Гальма: дискові гідравлічні</li>
+    <li>Вага: ~320 кг</li>
+    <li>Бак: ~14 л</li>
+    <li>Максимальна швидкість: ~85 км/год</li>
+  </ul>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🛞 CFMOTO CFORCE 450
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  });
+
+  alert("Заявка відправлена 🚀");
+  closeModal();
+}
+</script>
+
+</body>
+</html>

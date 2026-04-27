@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Yamaha Jog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/jog.jpg">
+
+  <div class="bike-info">
+    <h1>Yamaha Jog</h1>
+
+    <p>750 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Yamaha Jog
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Yamaha Jog</h3>
+
+  <p>
+    Yamaha Jog з’явився у 1983 році і став справжнім проривом у світі компактних скутерів.
+  </p>
+
+  <p>
+    Якщо моделі Honda вважалися більш спокійними, то Jog одразу отримав репутацію «хуліганського» скутера з характером.
+  </p>
+
+  <p>
+    Завдяки легкій вазі та мотору Minarelli, він став улюбленцем вуличних гонок і молоді.
+  </p>
+
+  <p>
+    В Україні Yamaha Jog цінують за його динаміку, простоту тюнінгу та здатність «їхати на всі гроші» прямо з заводу.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики:<br>
+    Двигун: 49.9 см³, 2-тактний (A113E)<br>
+    Потужність: 6.5 – 7.2 к.с.<br>
+    Охолодження: примусове повітряне<br>
+    Запуск: електростартер / кік-стартер<br>
+    Трансмісія: варіатор (автомат)<br>
+    Вага: 64–69 кг<br>
+    Колеса: 10 дюймів (литі)<br>
+    Гальма: передні дискові / задні барабанні<br>
+    Бак: 5.5 – 5.7 л<br>
+    Витрата: 2.0 – 3.0 л / 100 км<br>
+    Максимальна швидкість: 60 км/год (легко тюниться до 75–80 км/год)
+  </p>
+</div>

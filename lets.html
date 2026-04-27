@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Suzuki Lets 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/lets.jpg">
+
+  <div class="bike-info">
+    <h1>Suzuki Lets 2</h1>
+
+    <p>600 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Suzuki Lets 2
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Suzuki Lets 2</h3>
+
+  <p>
+    Серія Suzuki Lets з’явилася в середині 90-х як відповідь на попит на максимально прості та доступні скутери.
+  </p>
+
+  <p>
+    Lets 2 став справжнім хітом завдяки дуже малій вазі та простій, надійній конструкції.
+  </p>
+
+  <p>
+    На відміну від більш «спортивного» Suzuki Address, Lets створювався як утилітарний міський скутер без зайвих ускладнень.
+  </p>
+
+  <p>
+    В Україні він популярний через низьку ціну, простоту ремонту та хорошу живучість навіть у важких умовах експлуатації.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики:<br>
+    Двигун: 49.9 см³, 2-тактний (A196)<br>
+    Потужність: 6.3 – 6.8 к.с.<br>
+    Охолодження: примусове повітряне<br>
+    Запуск: електростартер / кік-стартер<br>
+    Трансмісія: варіатор (автомат)<br>
+    Вага: 63–65 кг<br>
+    Колеса: 10 дюймів (сталеві диски)<br>
+    Гальма: барабанні (передні та задні)<br>
+    Бак: 5.0 – 5.3 л<br>
+    Витрата: 2.0 – 2.8 л / 100 км<br>
+    Максимальна швидкість: 60 км/год
+  </p>
+</div>

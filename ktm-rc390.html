@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>KTM RC 390</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/rc390.jpg">
+
+  <div class="bike-info">
+    <h1>KTM RC 390</h1>
+
+    <p>1200 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 KTM RC 390
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла KTM RC 390</h3>
+
+  <p>
+    Серія RC від KTM створювалася як лінійка чистокровних спортбайків,
+    що переносять досвід компанії з чемпіонату Moto3 на дороги загального користування.
+  </p>
+
+  <p>
+    RC 390 — це безкомпромісний гоночний апарат у цивільному «одязі»,
+    який пропонує найбільш агресивну посадку та керованість у своєму класі.
+  </p>
+
+  <p>
+    Головною особливістю моделі є її надлегке шасі та жорстка підвіска WP APEX,
+    що в поєднанні з потужним одноциліндровим двигуном робить байк неймовірно швидким
+    на картодромах та серпантинах. На відміну від лінійки Duke, серія RC має розвинену аеродинаміку,
+    яка дозволяє райдеру буквально зливатися з мотоциклом на прямих ділянках.
+  </p>
+
+  <p>
+    В Україні цей байк цінують як ідеальний «трек-тул» для початківців та досвідчених пілотів:
+    він пробачає менше помилок, ніж нейкед, але вчить правильно працювати з траєкторіями та нахилами.
+  </p>
+
+  <h4>⚙️ Технічні характеристики (сучасне покоління):</h4>
+
+  <p>Двигун: 373 см³, 1-циліндровий, 4-тактний</p>
+  <p>Потужність: 44 к.с. при 9000 об/хв</p>
+  <p>Крутний момент: 37 Нм при 7000 об/хв</p>
+  <p>Охолодження: рідинне</p>
+  <p>Трансмісія: 6-ступенева механіка (квікшифтер+)</p>
+  <p>Запуск: електростартер</p>
+  <p>Гальма: дисковий передній (320 мм) з радіальним супортом ByBre та Supermoto ABS</p>
+  <p>Колеса: 17 дюймів (полегшені литі)</p>
+  <p>Шини: 110/70-17 (перед), 150/60-17 (зад)</p>
+  <p>Вага: 155 кг (суха)</p>
+  <p>Бак: 13.7 л</p>
+  <p>Витрата: 3.4 – 3.7 л / 100 км</p>
+  <p>Максимальна швидкість: ~175 – 180 км/год</p>
+</div>
+</body>
+</html>

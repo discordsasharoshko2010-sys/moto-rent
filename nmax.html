@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Yamaha nmax</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/nmax.jpg">
+
+  <div class="bike-info">
+    <h1>Yamaha nmax</h1>
+
+    <p>1000 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Yamaha nmax
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Yamaha NMAX</h3>
+
+  <p>
+    NMAX з’явився у 2015 році як частина лінійки Yamaha «Urban Mobility» і швидко став одним із найпопулярніших міських максі-скутерів.
+  </p>
+
+  <p>
+    Його створили для тих, кому звичайні скутери здавалися занадто повільними або недостатньо комфортними для щоденних поїздок.
+  </p>
+
+  <p>
+    Концепція «City Sport» поєднала комфорт великого скутера з динамікою та керованістю компактного міського транспорту.
+  </p>
+
+  <p>
+    NMAX став одним із перших у своєму класі, хто отримав систему VVA (Variable Valve Actuation), яка змінює фази газорозподілу та дає стабільну тягу на всіх обертах.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики (NMAX 155):<br>
+    Двигун: 155 см³, 4-тактний, Blue Core<br>
+    Потужність: 15 к.с. при 8000 об/хв<br>
+    Охолодження: рідинне<br>
+    Система ГРМ: VVA (змінні фази газорозподілу)<br>
+    Трансмісія: CVT (варіатор)<br>
+    Гальма: дискові передні та задні, ABS (2 канали)<br>
+    Колеса: 13 дюймів<br>
+    Вага: 131 кг<br>
+    Бак: 7.1 л<br>
+    Витрата: 2.4 – 2.7 л / 100 км<br>
+    Максимальна швидкість: 120–125 км/год
+  </p>
+</div>

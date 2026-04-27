@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Geon Pantera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/pantera.jpg">
+
+  <div class="bike-info">
+    <h1>Geon Pantera</h1>
+
+    <p>800 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Geon Pantera
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Geon Pantera N200</h3>
+
+  <p>
+    Серія Pantera від Geon створювалася як універсальний міський мотоцикл нового покоління,
+    який мав перевершити класичні бюджетні «китайці».
+  </p>
+
+  <p>
+    Розробники зробили акцент на балансі: легка рама, економічний, але достатньо жвавий двигун
+    та сучасний дизайн у стилі європейських нейкедів.
+  </p>
+
+  <p>
+    Завдяки цьому Pantera виглядає дорожче, ніж коштує, і швидко стала популярною на українському ринку.
+  </p>
+
+  <p>
+    Мотоцикл цінують за витривалість, простоту обслуговування та хорошу керованість у місті й за його межами.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики (Pantera N200):<br>
+    Двигун: 199 см³, 1-циліндровий, 4-тактний з балансувальним валом<br>
+    Потужність: 16 к.с. при 8000 об/хв<br>
+    Охолодження: повітряне<br>
+    Трансмісія: 5-ступенева механіка<br>
+    Запуск: електростартер / кік-стартер<br>
+    Гальма: передні дискові, задні дискові або барабанні (залежно від версії)<br>
+    Колеса: 17 дюймів (литі)<br>
+    Шини: 90/90-17 (перед), 120/80-17 (зад)<br>
+    Вага: 115 кг<br>
+    Бак: 15 л<br>
+    Витрата: 2.4 – 2.6 л / 100 км<br>
+    Максимальна швидкість: 115 – 120 км/год
+  </p>
+</div>

@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Moto Rent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<body style="scroll-behavior: auto;"></body>
+  <!-- кнопка відкриття -->
+<div class="menu-btn" onclick="openMenu()">☰</div>
+
+<!-- бокове меню -->
+<div id="sidebar" class="sidebar">
+
+  <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">✖</a>
+
+  <a href="index.html">🏠 Головна</a>
+  <a href="equipment.html">🧥 Екіпіровка</a>
+  <a href="moto.html">🏍 Мотоцикли</a>
+  <a href="quad.html">🛞 Квадроцикли</a>
+  <a href="contacts.html">📞 Контакти</a>
+
+</div>
+<header>🏍️ Мотоцикли</header>
+<p class="sub">Знайди свій ідеальний дирчик</p>
+
+<!-- 🔥 КНОПКА -->
+<div style="text-align: center; margin-top: 10px;">
+  <button class="filter-btn-big" onclick="toggleFilter()">
+    🔍 ФІЛЬТР
+  </button>
+</div>
+
+<!-- 📦 ПАНЕЛЬ -->
+<div id="filterPanel" class="filter-panel">
+
+  <h3>🧠 Фільтр мотоциклів</h3>
+
+  <!-- 💰 ЦІНА -->
+  <label>💰 Ціна</label>
+
+<div>Від</div>
+<input type="range" id="priceMin" min="500" max="2000" value="500" oninput="applyFilters()">
+
+<div>До</div>
+<input type="range" id="priceMax" min="500" max="2000" value="2000" oninput="applyFilters()">
+
+<div id="priceValue">500 - 2000 грн</div>
+  <!-- ⚙️ КУБАТУРА -->
+  <label>⚙️ Кубатура</label>
+
+<div>Від</div>
+<input type="range" id="ccMin" min="50" max="1745" value="50" oninput="applyFilters()">
+
+<div>До</div>
+<input type="range" id="ccMax" min="50" max="1745" value="1745" oninput="applyFilters()">
+
+<div id="ccValue">50 - 1745 cc</div>
+  <!-- 🏍 ТИП -->
+  <label>🏍 Тип</label>
+  <div class="segmented" id="typeBox">
+    <button class="seg-btn active" onclick="setType('all')">Всі</button>
+    <button class="seg-btn" onclick="setType('sport')">Спорт</button>
+    <button class="seg-btn" onclick="setType('enduro')">Ендуро</button>
+    <button class="seg-btn" onclick="setType('road')">Дорожні</button>
+    <button class="seg-btn" onclick="setType('scooter')">Скутери</button>
+  </div>
+
+  <!-- ⚡ СОРТ -->
+  <label>⚡ Сортування</label>
+  <div class="segmented" id="sortBox">
+    
+    <button class="seg-btn" onclick="setSort('low')">💸 Дешеві → дорогі</button>
+    <button class="seg-btn" onclick="setSort('high')">💎 Дорогі → дешеві</button>
+  </div>
+
+  <button onclick="resetFilters()">♻ Скинути</button>
+
+</div>
+<a href="index.html" class="back">⬅ Назад</a>
+<div class="panel">
+<div class="container">
+
+<a class="card mid"
+   data-type="road"
+   data-cc="110"
+   data-price="800"
+   data-brand="delta"
+   href="delta.html">
+  <img src="images/delta.jpg">
+  <div class="info"><h2>Delta 110</h2><span>800 грн</span></div>
+</a>
+
+<a class="card cheap"
+   data-type="scooter"
+   data-cc="49"
+   data-price="650"
+   data-brand="honda"
+   href="dio27.html">
+  <img src="images/dio27.jpg">
+  <div class="info"><h2>Honda Dio 27</h2><span>650 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="scooter"
+   data-cc="49"
+   data-price="750"
+   data-brand="honda"
+   href="dio.html">
+  <img src="images/dio.jpg">
+  <div class="info"><h2>Honda Dio 34</h2><span>750 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="scooter"
+   data-cc="125"
+   data-price="900"
+   data-brand="maxter"
+   href="lumina.html">
+  <img src="images/lumina.jpg">
+  <div class="info"><h2>Maxter Lumina</h2><span>900 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="scooter"
+   data-cc="50"
+   data-price="750"
+   data-brand="yamaha"
+   href="jog.html">
+  <img src="images/jog.jpg">
+  <div class="info"><h2>Yamaha Jog</h2><span>750 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="scooter"
+   data-cc="50"
+   data-price="800"
+   data-brand="yamaha"
+   href="bws.html">
+  <img src="images/bws.jpg">
+  <div class="info"><h2>Yamaha BWS</h2><span>800 грн</span></div>
+</a>
+
+<a class="card cheap"
+   data-type="scooter"
+   data-cc="50"
+   data-price="600"
+   data-brand="suzuki"
+   href="lets.html">
+  <img src="images/lets.jpg">
+  <div class="info"><h2>Suzuki Lets 2</h2><span>600 грн</span></div>
+</a>
+
+<a class="card cheap"
+   data-type="scooter"
+   data-cc="50"
+   data-price="650"
+   data-brand="suzuki"
+   href="address.html">
+  <img src="images/address.jpg">
+  <div class="info"><h2>Suzuki Address</h2><span>650 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="scooter"
+   data-cc="90"
+   data-price="780"
+   data-brand="honda"
+   href="lead.html">
+  <img src="images/lead.jpg">
+  <div class="info"><h2>Honda Lead 90</h2><span>780 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="scooter"
+   data-cc="150"
+   data-price="950"
+   data-brand="honda"
+   href="pcx.html">
+  <img src="images/pcx.jpg">
+  <div class="info"><h2>Honda PCX 150</h2><span>950 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="scooter"
+   data-cc="155"
+   data-price="1000"
+   data-brand="yamaha"
+   href="nmax.html">
+  <img src="images/nmax.jpg">
+  <div class="info"><h2>Yamaha NMAX</h2><span>1000 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="scooter"
+   data-cc="150"
+   data-price="800"
+   data-brand="viper"
+   href="storm.html">
+  <img src="images/storm.jpg">
+  <div class="info"><h2>Viper Storm</h2><span>800 грн</span></div>
+</a>
+
+<a class="card cheap"
+   data-type="scooter"
+   data-cc="110"
+   data-price="600"
+   data-brand="viper"
+   href="active.html">
+  <img src="images/active.jpg">
+  <div class="info"><h2>Viper Active</h2><span>600 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="scooter"
+   data-cc="350"
+   data-price="1200"
+   data-brand="bmw"
+   href="bmw.html">
+  <img src="images/bmw.jpg">
+  <div class="info"><h2>BMW C400X</h2><span>1200 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="sport"
+   data-cc="650"
+   data-price="1300"
+   data-brand="kawasaki"
+   href="ninja.html">
+  <img src="images/ninja.jpg">
+  <div class="info"><h2>Kawasaki Ninja</h2><span>1300 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="road"
+   data-cc="250"
+   data-price="800"
+   data-brand="geon"
+   href="pantera.html">
+  <img src="images/pantera.jpg">
+  <div class="info"><h2>Geon Pantera</h2><span>800 грн</span></div>
+</a>
+
+<a class="card cheap"
+   data-type="road"
+   data-cc="125"
+   data-price="650"
+   data-brand="mustang"
+   href="mustang.html">
+  <img src="images/mustang.jpg">
+  <div class="info"><h2>Mustang MT125</h2><span>650 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="road"
+   data-cc="1745"
+   data-price="1500"
+   data-brand="harley"
+   href="harley.html">
+  <img src="images/harley.jpg">
+  <div class="info"><h2>Harley Davidson</h2><span>1500 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="sport"
+   data-cc="150"
+   data-price="800"
+   data-brand="zongshen"
+   href="zongshen.html">
+  <img src="images/zongshen.jpg">
+  <div class="info"><h2>Zongshen ZS</h2><span>800 грн</span></div>
+</a>
+
+<a class="card cheap"
+   data-type="road"
+   data-cc="110"
+   data-price="600"
+   data-brand="alpha"
+   href="alpha.html">
+  <img src="images/alpha.jpg">
+  <div class="info"><h2>Alpha 110</h2><span>600 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="enduro"
+   data-cc="250"
+   data-price="750"
+   data-brand="shineray"
+   href="shineray.html">
+  <img src="images/shineray.jpg">
+  <div class="info"><h2>Shineray XY</h2><span>750 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="road"
+   data-cc="803"
+   data-price="1400"
+   data-brand="ducati"
+   href="ducati.html">
+  <img src="images/ducati.jpg">
+  <div class="info"><h2>Ducati Monster</h2><span>1400 грн</span></div>
+</a>
+
+<a class="card cheap"
+   data-type="road"
+   data-cc="110"
+   data-price="650"
+   data-brand="forte"
+   href="forte.html">
+  <img src="images/forte.jpg">
+  <div class="info"><h2>Forte FT110</h2><span>650 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="road"
+   data-cc="200"
+   data-price="800"
+   data-brand="lifan"
+   href="lifan.html">
+  <img src="images/lifan.jpg">
+  <div class="info"><h2>Lifan KP200</h2><span>800 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="sport"
+   data-cc="998"
+   data-price="1500"
+   data-brand="yamaha"
+   href="yamaha-r1.html">
+  <img src="images/r1.jpg">
+  <div class="info"><h2>Yamaha R1</h2><span>1500 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="sport"
+   data-cc="599"
+   data-price="1300"
+   data-brand="yamaha"
+   href="yamaha-r6.html">
+  <img src="images/r6.jpg">
+  <div class="info"><h2>Yamaha R6</h2><span>1300 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="road"
+   data-cc="689"
+   data-price="1200"
+   data-brand="yamaha"
+   href="yamaha-mt07.html">
+  <img src="images/mt07.jpg">
+  <div class="info"><h2>Yamaha MT-07</h2><span>1200 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="road"
+   data-cc="890"
+   data-price="1400"
+   data-brand="yamaha"
+   href="yamaha-mt09.html">
+  <img src="images/mt09.jpg">
+  <div class="info"><h2>Yamaha MT-09</h2><span>1400 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="sport"
+   data-cc="599"
+   data-price="1300"
+   data-brand="honda"
+   href="honda-cbr600.html">
+  <img src="images/sbr600.jpg">
+  <div class="info"><h2>Honda CBR600</h2><span>1300 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="sport"
+   data-cc="999"
+   data-price="1500"
+   data-brand="honda"
+   href="honda-cbr1000.html">
+  <img src="images/sbr1000.jpg">
+  <div class="info"><h2>Honda CBR1000</h2><span>1500 грн</span></div>
+</a>
+
+<a class="card premium"
+   data-type="road"
+   data-cc="600"
+   data-price="1200"
+   data-brand="honda"
+   href="honda-cb600.html">
+  <img src="images/cb600.jpg">
+  <div class="info"><h2>Honda CB600</h2><span>1200 грн</span></div>
+</a>
+
+<a class="card mid"
+   data-type="enduro"
+   data-cc="150"
+   data-price="900"
+   data-brand="honda"
+   href="honda-xr150.html">
+  <img src="images/xr150.jpg">
+  <div class="info">
+    <h2>Honda XR150</h2>
+    <span>900 грн</span>
+  </div>
+</a>
+
+<a class="card premium"
+   data-type="road"
+   data-cc="750"
+   data-price="1300"
+   data-brand="kawasaki"
+   href="kawasaki-z750.html">
+  <img src="images/z750.jpg">
+  <div class="info">
+    <h2>Kawasaki Z750</h2>
+    <span>1300 грн</span>
+  </div>
+</a>
+
+<a class="card premium"
+   data-type="road"
+   data-cc="1000"
+   data-price="1600"
+   data-brand="kawasaki"
+   href="kawasaki-z1000.html">
+  <img src="images/z1000.jpg">
+  <div class="info">
+    <h2>Kawasaki Z1000</h2>
+    <span>1600 грн</span>
+  </div>
+</a>
+
+<a class="card mid"
+   data-type="enduro"
+   data-cc="250"
+   data-price="1100"
+   data-brand="kawasaki"
+   href="kawasaki-klx250.html">
+  <img src="images/klx250.jpg">
+  <div class="info">
+    <h2>Kawasaki KLX250</h2>
+    <span>1100 грн</span>
+  </div>
+</a>
+
+<a class="card premium"
+   data-type="sport"
+   data-cc="600"
+   data-price="1250"
+   data-brand="suzuki"
+   href="suzuki-gsxr600.html">
+  <img src="images/r600.jpg">
+  <div class="info">
+    <h2>Suzuki GSX-R600</h2>
+    <span>1250 грн</span>
+  </div>
+</a>
+
+<a class="card premium"
+   data-type="sport"
+   data-cc="1000"
+   data-price="1500"
+   data-brand="suzuki"
+   href="suzuki-gsxr1000.html">
+  <img src="images/r1000.jpg">
+  <div class="info">
+    <h2>Suzuki GSX-R1000</h2>
+    <span>1500 грн</span>
+  </div>
+</a>
+
+<a class="card premium"
+   data-type="road"
+   data-cc="650"
+   data-price="1250"
+   data-brand="suzuki"
+   href="suzuki-vstrom650.html">
+  <img src="images/storm650.jpg">
+  <div class="info">
+    <h2>Suzuki V-Strom 650</h2>
+    <span>1250 грн</span>
+  </div>
+</a>
+
+<a class="card mid"
+   data-type="scooter"
+   data-cc="400"
+   data-price="1250"
+   data-brand="suzuki"
+   href="suzuki-burgman.html">
+  <img src="images/man.jpg">
+  <div class="info">
+    <h2>Suzuki Burgman</h2>
+    <span>1250 грн</span>
+  </div>
+</a>
+
+<a class="card mid"
+   data-type="enduro"
+   data-cc="400"
+   data-price="1100"
+   data-brand="suzuki"
+   href="suzuki-drz400.html">
+  <img src="images/z400.jpg">
+  <div class="info">
+    <h2>Suzuki DR-Z400</h2>
+    <span>1100 грн</span>
+  </div>
+</a>
+
+<a class="card premium"
+   data-type="sport"
+   data-cc="999"
+   data-price="1600"
+   data-brand="bmw"
+   href="bmw-s1000rr.html">
+  <img src="images/s1000rr.jpg">
+  <div class="info">
+    <h2>BMW S1000RR</h2>
+    <span>1600 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="road" data-price="1150" data-cc="310" data-brand="bmw" href="bmw-g310r.html">
+  <img src="images/g310r.jpg">
+  <div class="info">
+    <h2>BMW G310R</h2>
+    <span>1150 грн</span>
+  </div>
+</a>
+
+<a class="card premium" data-type="enduro" data-price="1250" data-cc="850" data-brand="bmw" href="bmw-f850gs.html">
+  <img src="images/f850gs.jpg">
+  <div class="info">
+    <h2>BMW F850GS</h2>
+    <span>1250 грн</span>
+  </div>
+</a>
+
+<a class="card premium" data-type="enduro" data-price="1500" data-cc="1250" data-brand="bmw" href="bmw-r1250gs.html">
+  <img src="images/r1250gs.jpg">
+  <div class="info">
+    <h2>BMW R1250GS</h2>
+    <span>1500 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="road" data-price="1000" data-cc="200" data-brand="ktm" href="ktm-duke200.html">
+  <img src="images/duke200.jpg">
+  <div class="info">
+    <h2>KTM Duke 200</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="road" data-price="1100" data-cc="390" data-brand="ktm" href="ktm-duke390.html">
+  <img src="images/duke390.jpg">
+  <div class="info">
+    <h2>KTM Duke 390</h2>
+    <span>1100 грн</span>
+  </div>
+</a>
+
+<a class="card premium" data-type="road" data-price="1300" data-cc="790" data-brand="ktm" href="ktm-duke790.html">
+  <img src="images/duke790.jpg">
+  <div class="info">
+    <h2>KTM Duke 790</h2>
+    <span>1300 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="sport" data-price="1200" data-cc="390" data-brand="ktm" href="ktm-rc390.html">
+  <img src="images/rc390.jpg">
+  <div class="info">
+    <h2>KTM RC 390</h2>
+    <span>1200 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1200" data-cc="450" data-brand="ktm" href="ktm-exc450.html">
+  <img src="images/exc450.jpg">
+  <div class="info">
+    <h2>KTM EXC 450</h2>
+    <span>1200 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="road" data-price="950" data-cc="250" data-brand="lifan" href="lifan-kps250.html">
+  <img src="images/kps250.jpg">
+  <div class="info">
+    <h2>Lifan KPS 250</h2>
+    <span>950 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="sport" data-price="1100" data-cc="125" data-brand="aprilia" href="aprilia-rs125.html">
+  <img src="images/rs125.jpg">
+  <div class="info">
+    <h2>Aprilia RS 125</h2>
+    <span>1100 грн</span>
+  </div>
+</a>
+
+<a class="card premium" data-type="sport" data-price="1250" data-cc="660" data-brand="aprilia" href="aprilia-tuono660.html">
+  <img src="images/tuono660.jpg">
+  <div class="info">
+    <h2>Aprilia Tuono 660</h2>
+    <span>1250 грн</span>
+  </div>
+</a>
+
+<a class="card premium" data-type="sport" data-price="1700" data-cc="1100" data-brand="ducati" href="ducati-panigale.html">
+  <img src="images/v4.jpg">
+  <div class="info">
+    <h2>Ducati Panigale V4</h2>
+    <span>1700 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="road" data-price="1000" data-cc="300" data-brand="cfmoto" href="cfmoto-300nk.html">
+  <img src="images/300nk.jpg">
+  <div class="info">
+    <h2>CFMOTO 300NK</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1200" data-cc="650" data-brand="cfmoto" href="cfmoto-650mt.html">
+  <img src="images/650mt.jpg">
+  <div class="info">
+    <h2>CFMOTO 650MT</h2>
+    <span>1200 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="road" data-price="950" data-cc="200" data-brand="bajaj" href="bajaj-pulsar200.html">
+  <img src="images/puls200.jpg">
+  <div class="info">
+    <h2>Bajaj Pulsar 200</h2>
+    <span>950 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="road" data-price="1050" data-cc="400" data-brand="bajaj" href="bajaj-dominar400.html">
+  <img src="images/domi400.jpg">
+  <div class="info">
+    <h2>Bajaj Dominar 400</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1000" data-cc="250" data-brand="geon" href="geon-xroad250.html">
+  <img src="images/x250.jpg">
+  <div class="info">
+    <h2>Geon X-Road 250</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1050" data-cc="300" data-brand="geon" href="geon-xroad300.html">
+  <img src="images/x300.jpg">
+  <div class="info">
+    <h2>Geon X-Road 300</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1100" data-cc="250" data-brand="geon" href="geon-dakar250.html">
+  <img src="images/d250.jpg">
+  <div class="info">
+    <h2>Geon Dakar 250</h2>
+    <span>1100 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1150" data-cc="300" data-brand="geon" href="geon-dakar300.html">
+  <img src="images/d300.jpg">
+  <div class="info">
+    <h2>Geon Dakar 300</h2>
+    <span>1150 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1000" data-cc="250" data-brand="geon" href="geon-terrax250.html">
+  <img src="images/t250.jpg">
+  <div class="info">
+    <h2>Geon Terrax 250</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1050" data-cc="300" data-brand="geon" href="geon-terrax300.html">
+  <img src="images/t300.jpg">
+  <div class="info">
+    <h2>Geon Terrax 300</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1000" data-cc="250" data-brand="geon" href="geon-scrambler250.html">
+  <img src="images/sc250.jpg">
+  <div class="info">
+    <h2>Geon Scrambler 250</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1000" data-cc="250" data-brand="geon" href="geon-cr6-enduro.html">
+  <img src="images/cr6.jpg">
+  <div class="info">
+    <h2>Geon CR6 Enduro</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1050" data-cc="250" data-brand="kovi" href="kovi-250-pro.html">
+  <img src="images/pro250.jpg">
+  <div class="info">
+    <h2>Kovi 250 Pro</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1100" data-cc="300" data-brand="kovi" href="kovi-300-pro.html">
+  <img src="images/pro300.jpg">
+  <div class="info">
+    <h2>Kovi 300 Pro</h2>
+    <span>1100 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1050" data-cc="250" data-brand="kovi" href="kovi-250-lite.html">
+  <img src="images/lite250.jpg">
+  <div class="info">
+    <h2>Kovi 250 Lite</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1100" data-cc="300" data-brand="kovi" href="kovi-300-lite.html">
+  <img src="images/lite300.jpg">
+  <div class="info">
+    <h2>Kovi 300 Lite</h2>
+    <span>1100 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1000" data-cc="300" data-brand="kovi" href="kovi-300-advance.html">
+  <img src="images/fr300.jpg">
+  <div class="info">
+    <h2>Kovi 300 Advance</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1200" data-cc="450" data-brand="kovi" href="kovi-450-enduro.html">
+  <img src="images/450end.jpg">
+  <div class="info">
+    <h2>Kovi 450 Enduro</h2>
+    <span>1200 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="950" data-cc="125" data-brand="kayo" href="kayo-t2.html">
+  <img src="images/t2.jpg">
+  <div class="info">
+    <h2>Kayo T2</h2>
+    <span>950 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="950" data-cc="250" data-brand="kayo" href="kayo-t4.html">
+  <img src="images/t4.jpg">
+  <div class="info">
+    <h2>Kayo T4</h2>
+    <span>950 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="950" data-cc="125" data-brand="kayo" href="kayo-k1.html">
+  <img src="images/k1.jpg">
+  <div class="info">
+    <h2>Kayo K1</h2>
+    <span>950 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="950" data-cc="250" data-brand="bse" href="bse-j3.html">
+  <img src="images/j3.jpg">
+  <div class="info">
+    <h2>BSE J3</h2>
+    <span>950 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1000" data-cc="250" data-brand="bse" href="bse-j5.html">
+  <img src="images/j5.jpg">
+  <div class="info">
+    <h2>BSE J5</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1050" data-cc="250" data-brand="bse" href="bse-z5.html">
+  <img src="images/z5.jpg">
+  <div class="info">
+    <h2>BSE Z5</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1000" data-cc="250" data-brand="loncin" href="loncin-xr250.html">
+  <img src="images/xr250.jpg">
+  <div class="info">
+    <h2>Loncin XR250</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1050" data-cc="300" data-brand="loncin" href="loncin-rally300.html">
+  <img src="images/rally300.jpg">
+  <div class="info">
+    <h2>Loncin Rally 300</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="road" data-price="1000" data-cc="250" data-brand="senke" href="senke-sk250.html">
+  <img src="images/sk250.jpg">
+  <div class="info">
+    <h2>Senke SK250</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1050" data-cc="300" data-brand="senke" href="senke-enduro300.html">
+  <img src="images/end300.jpg">
+  <div class="info">
+    <h2>Senke Enduro 300</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1000" data-cc="250" data-brand="shineray" href="shineray-x2.html">
+  <img src="images/x2.jpg">
+  <div class="info">
+    <h2>Shineray X2</h2>
+    <span>1000 грн</span>
+  </div>
+</a>
+
+<a class="card mid" data-type="enduro" data-price="1050" data-cc="300" data-brand="shineray" href="shineray-x5.html">
+  <img src="images/x5.jpg">
+  <div class="info">
+    <h2>Shineray X5</h2>
+    <span>1050 грн</span>
+  </div>
+</a>
+
+</div>
+</div>
+
+<!-- 🔥 JS ФІЛЬТР (ДОДАВ) -->
+<script>
+function filter(type) {
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let t = card.dataset.type;
+
+    if (type === "all") {
+      card.style.display = "block";
+    } else {
+      card.style.display = (t === type) ? "block" : "none";
+    }
+  });
+}
+</script>
+<div style="text-align: center;">
+  <a href="equipment.html" class="equip-btn-big">🧥 ЕКІПІРОВКА</a>
+</div>
+
+
+<br><br><br>
+
+<div style="text-align: center; margin-top: 30px;">
+  <a href="quad.html" class="equip-btn-big">🛞 КВАДРОЦИКЛИ</a>
+</div>
+<div class="ask-box">
+
+  <h2>❓ Є питання по оренді?</h2>
+
+  <p>Напиши нам і ми допоможемо підібрати мотоцикл та пояснимо всі умови.</p>
+
+  <input id="name" type="text" placeholder="Ім’я">
+  <input id="phone" type="text" placeholder="Телефон">
+  <textarea id="question" placeholder="Твоє питання..."></textarea>
+
+  <button onclick="sendQuestion()">Відправити</button>
+
+</div>
+<p class="sub">
+  Moto Rent — це сервіс оренди мотоциклів і скутерів для будь-яких потреб: місто, робота, подорожі або просто для задоволення від їзди.  
+  <br><br>
+  У нас зібрані перевірені моделі різних класів — від простих та економних скутерів до потужних мотоциклів для траси.  
+  <br><br>
+  Якщо тобі потрібен транспорт для міста — обирай легкі та маневрені моделі, які легко паркуються і мало витрачають пального.  
+  <br>
+  Такі варіанти ідеально підходять для щоденних поїздок на роботу, навчання або по справах.  
+  <br><br>
+  Для тих, хто працює кур’єром або часто їздить по місту — є витривалі скутери з комфортною посадкою та великим багажником.  
+  <br><br>
+  Якщо хочеш більше комфорту — зверни увагу на максі-скутери, які дають м’яку їзду навіть на поганих дорогах.  
+  <br>
+  Вони підходять для двох людей і довгих поїздок без втоми.  
+  <br><br>
+  Любителям швидкості та емоцій підійдуть спортбайки — вони дають потужний розгін і максимальну динаміку на дорозі.  
+  <br>
+  Це варіант для тих, хто хоче відчути справжній драйв.  
+  <br><br>
+  Для села та бездоріжжя є витривалі мотоцикли з високим кліренсом і простим обслуговуванням.  
+  <br>
+  Вони легко проходять ґрунтові дороги, ями та складні ділянки.  
+  <br><br>
+  Усі мотоцикли проходять перевірку перед орендою та повністю готові до використання.  
+  <br>
+  Техніка справна, заправлена та не потребує додаткових вкладень.  
+  <br><br>
+  Ми радимо підбирати модель під свій стиль їзди, а не тільки по ціні.  
+  <br>
+  Так ти отримаєш максимальний комфорт і безпеку.  
+  <br><br>
+  Якщо не знаєш, що вибрати — орієнтуйся на просте правило:  
+  <br>
+  місто — скутери, траса — мотоцикли, бездоріжжя — ендуро.  
+  <br><br>
+  Moto Rent — це швидкий спосіб отримати транспорт без зайвих проблем і паперів.  
+  <br>
+  Обирай, бронюй і вирушай у дорогу 🚀
+</p>
+
+<script>
+function sendQuestion(){
+
+  let name = document.querySelector(".ask-box input:nth-of-type(1)").value;
+  let phone = document.querySelector(".ask-box input:nth-of-type(2)").value;
+  let question = document.querySelector(".ask-box textarea").value;
+
+  if(!name || !phone || !question){
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`❓ НОВЕ ПИТАННЯ
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}
+💬 Питання: ${question}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  });
+
+  alert("Питання відправлено 🚀");
+
+  document.querySelector(".ask-box input:nth-of-type(1)").value = "";
+  document.querySelector(".ask-box input:nth-of-type(2)").value = "";
+  document.querySelector(".ask-box textarea").value = "";
+}
+</script>
+<script>
+function openMenu(){
+  document.getElementById("sidebar").style.left = "0";
+}
+
+function closeMenu(){
+  document.getElementById("sidebar").style.left = "-260px";
+}
+</script>
+<script>
+let currentType = "all";
+let currentSort = "default";
+
+function toggleFilter(){
+  document.getElementById("filterPanel").classList.toggle("show");
+}
+
+function setType(type){
+  currentType = type;
+  document.querySelectorAll("#typeBox .seg-btn").forEach(b => b.classList.remove("active"));
+  event.target.classList.add("active");
+  applyFilters();
+}
+
+function setSort(sort){
+  currentSort = sort;
+  document.querySelectorAll("#sortBox .seg-btn").forEach(b => b.classList.remove("active"));
+  event.target.classList.add("active");
+  applyFilters();
+}
+
+function applyFilters(){
+
+  let priceMin = +document.getElementById("priceMin").value;
+  let priceMax = +document.getElementById("priceMax").value;
+
+  let ccMin = +document.getElementById("ccMin").value;
+  let ccMax = +document.getElementById("ccMax").value;
+
+  document.getElementById("priceValue").innerText =
+    priceMin + " - " + priceMax + " грн";
+
+  document.getElementById("ccValue").innerText =
+    ccMin + " - " + ccMax + " cc";
+
+  let cards = Array.from(document.querySelectorAll(".card"));
+  let container = document.querySelector(".container");
+
+  let visible = [];
+
+  // 🔍 ФІЛЬТР
+  cards.forEach(card => {
+
+    let price = Number(card.dataset.price);
+    let cc = Number(card.dataset.cc);
+    let type = card.dataset.type || "";
+
+    // якщо нема data — НЕ чіпаємо
+    if(!price || !cc){
+      card.style.display = "block";
+      visible.push(card);
+      return;
+    }
+
+    let ok =
+      price >= priceMin &&
+      price <= priceMax &&
+      cc >= ccMin &&
+      cc <= ccMax &&
+      (currentType === "all" || currentType === type);
+
+    if(ok){
+      card.style.display = "block";
+      visible.push(card);
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  // ⚡ СОРТ (без знищення DOM)
+  if(currentSort !== "default"){
+
+    visible.sort((a,b)=>{
+      return currentSort === "low"
+        ? Number(a.dataset.price) - Number(b.dataset.price)
+        : Number(b.dataset.price) - Number(a.dataset.price);
+    });
+
+    visible.forEach(el => container.appendChild(el));
+  }
+}
+
+  // ⚡ СОРТ
+let container = document.querySelector(".container");
+let cardsOriginal = Array.from(document.querySelectorAll(".card"));
+
+// якщо default → просто НЕ чіпаємо порядок
+if(currentSort === "default"){
+  cardsOriginal.forEach(c => container.appendChild(c));
+}
+else{
+  let visible = cardsOriginal.filter(c => c.style.display !== "none");
+
+  visible.sort((a,b)=>{
+    let pa = parseInt(a.querySelector("span").innerText);
+    let pb = parseInt(b.querySelector("span").innerText);
+    return currentSort === "low" ? pa - pb : pb - pa;
+  });
+
+  visible.forEach(c => container.appendChild(c));
+}
+
+
+function resetFilters(){
+  document.getElementById("priceRange").value = 2000;
+  document.getElementById("ccRange").value = 1745;
+  currentType = "all";
+  currentSort = "default";
+
+  document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".seg-btn")[0].classList.add("active");
+  document.querySelectorAll(".seg-btn")[5].classList.add("active");
+
+  applyFilters();
+}
+</script>
+</body>
+</html>

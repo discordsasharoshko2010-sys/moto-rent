@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Kawasaki KLX250</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/klx250.jpg">
+
+  <div class="bike-info">
+    <h1>Kawasaki KLX250</h1>
+
+    <p>1100 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Kawasaki KLX250
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла</h3>
+
+  <p>
+    Серія KLX від Kawasaki створювалася як лінійка універсальних дуал-спорт мотоциклів,
+    що дозволяють однаково комфортно почуватися як на асфальті, так і на бездоріжжі.
+    KLX250 став одним із найпопулярніших представників класу «софт-ендуро» завдяки своїй легкості, надійності та збалансованості.
+    Головною особливістю моделі є сучасний двигун з рідинним охолодженням та повноцінна підвіска, яка дозволяє впевнено долати складні ділянки.
+    В Україні цей байк цінують як універсальний варіант для міста та оффроуду.
+  </p>
+
+  <p>
+    ⚙️ <b>Технічні характеристики:</b><br>
+    Двигун: 249 см³, 1-циліндровий, 4-тактний (DOHC)<br>
+    Потужність: 22 к.с. при 7500 об/хв<br>
+    Крутний момент: 20.5 Нм при 7000 об/хв<br>
+    Охолодження: рідинне (водяне)<br>
+    Трансмісія: 6-ступенева механіка<br>
+    Гальма: дискові передні (250 мм) та дискові задні (240 мм)<br>
+    Колеса: 21" перед, 18" зад (спиці)<br>
+    Вага: 138 кг<br>
+    Бак: 7.7 л<br>
+    Витрата: 3.0–3.5 л / 100 км<br>
+    Макс. швидкість: ~125 км/год
+  </p>
+</div>
+</body>
+</html>

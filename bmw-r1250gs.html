@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>BMW R1250GS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/r1250gs.jpg">
+
+  <div class="bike-info">
+    <h1>BMW R1250GS</h1>
+
+    <p>1500 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 BMW R1250GS
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла</h3>
+
+  <p>
+    Серія R від BMW створювалася як лінійка флагманських тур-ендуро,
+    що десятиліттями визначають стандарти у світі мотоподорожей.
+  </p>
+
+  <p>
+    R1250GS став еволюцією легендарного «Гуса», отримавши ще більше потужності та технологій,
+    що зробило його найбільш продаваним великим мотоциклом у Європі.
+  </p>
+
+  <p>
+    Головною особливістю моделі є опозитний двигун (Boxer) із технологією BMW ShiftCam.
+    Ця система змінює фази газорозподілу, забезпечуючи колосальну тягу на низьких обертах та плавну роботу у всьому діапазоні,
+    а низький центр ваги робить важкий байк неймовірно легким у керуванні.
+  </p>
+
+  <p>
+    В Україні цей мотоцикл вважається «королем доріг» і еталоном комфорту:
+    його цінують за унікальну підвіску (Telelever та Paralever), яка не клює при гальмуванні,
+    та карданний привід, що майже не потребує обслуговування в подорожах.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <p>Двигун: 1254 см³, 2-циліндровий, опозитний (Boxer ShiftCam)</p>
+  <p>Потужність: 136 к.с. при 7750 об/хв</p>
+  <p>Крутний момент: 143 Нм при 6250 об/хв</p>
+  <p>Охолодження: повітряно-рідинне</p>
+  <p>Трансмісія: 6-ступенева механіка, привід — карданний вал</p>
+  <p>Запуск: електростартер</p>
+  <p>Гальма: подвійні дискові передні (305 мм) та дискові задні (276 мм) з ABS Pro</p>
+  <p>Колеса: 19 дюймів (перед), 17 дюймів (зад) — спиці або литі</p>
+  <p>Шини: 120/70-19 (перед), 170/60-17 (зад)</p>
+  <p>Вага: 249 кг (споряджена)</p>
+  <p>Бак: 20 л</p>
+  <p>Витрата: ~4.75 л / 100 км</p>
+  <p>Максимальна швидкість: >200 км/год</p>
+</div>
+</body>
+</html>

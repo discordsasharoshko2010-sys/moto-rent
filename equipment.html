@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Екіпіровка</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+ <!-- кнопка відкриття -->
+<div class="menu-btn" onclick="openMenu()">☰</div>
+
+<!-- бокове меню -->
+<div id="sidebar" class="sidebar">
+
+  <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">✖</a>
+
+  <a href="index.html">🏠 Головна</a>
+  <a href="equipment.html">🧥 Екіпіровка</a>
+  <a href="moto.html">🏍 Мотоцикли</a>
+  <a href="quad.html">🛞 Квадроцикли</a>
+  <a href="contacts.html">📞 Контакти</a>
+
+</div>
+<header>🧥 Екіпіровка</header>
+<p class="sub">Оренда захисту для безпечної їзди</p>
+<a href="index.html" class="back">⬅ Назад</a>
+<div class="container">
+
+  <a class="card" href="helmet.html">
+    <img src="images/helmet.jpg">
+    <div class="info">
+      <h2>Шолом</h2>
+      <span>150 грн / день</span>
+    </div>
+  </a>
+
+  <a class="card" href="jacket.html">
+    <img src="images/jacket.jpg">
+    <div class="info">
+      <h2>Куртка</h2>
+      <span>200 грн / день</span>
+    </div>
+  </a>
+
+  <a class="card" href="gloves.html">
+    <img src="images/gloves.jpg">
+    <div class="info">
+      <h2>Рукавиці</h2>
+      <span>80 грн / день</span>
+    </div>
+  </a>
+
+  <a class="card" href="knee.html">
+    <img src="images/knee.jpg">
+    <div class="info">
+      <h2>Наколінники</h2>
+      <span>100 грн / день</span>
+    </div>
+  </a>
+
+</div>
+</div>
+<script>
+function openMenu(){
+  document.getElementById("sidebar").style.left = "0";
+}
+
+function closeMenu(){
+  document.getElementById("sidebar").style.left = "-260px";
+}
+</script>
+
+<br><br><br>
+
+<div style="text-align: center; margin-top: 30px;">
+  <a href="moto.html" class="equip-btn-big">🏍 Мотоцикли</a>
+</div>
+
+<br><br><br>
+
+<div style="text-align: center; margin-top: 30px;">
+  <a href="quad.html" class="equip-btn-big">🛞 КВАДРОЦИКЛИ</a>
+</div>
+<div class="ask-box">
+
+  <h2>❓ Є питання по оренді?</h2>
+
+  <p>Напиши нам і ми допоможемо підібрати мотоцикл та пояснимо всі умови.</p>
+
+  <input id="name" type="text" placeholder="Ім’я">
+  <input id="phone" type="text" placeholder="Телефон">
+  <textarea id="question" placeholder="Твоє питання..."></textarea>
+
+  <button onclick="sendQuestion()">Відправити</button>
+
+</div>
+<script>
+function sendQuestion(){
+
+  let name = document.querySelector(".ask-box input:nth-of-type(1)").value;
+  let phone = document.querySelector(".ask-box input:nth-of-type(2)").value;
+  let question = document.querySelector(".ask-box textarea").value;
+
+  if(!name || !phone || !question){
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`❓ НОВЕ ПИТАННЯ
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}
+💬 Питання: ${question}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  });
+
+  alert("Питання відправлено 🚀");
+
+  document.querySelector(".ask-box input:nth-of-type(1)").value = "";
+  document.querySelector(".ask-box input:nth-of-type(2)").value = "";
+  document.querySelector(".ask-box textarea").value = "";
+}
+</script>
+<script>
+function openMenu(){
+  document.getElementById("sidebar").style.left = "0";
+}
+
+function closeMenu(){
+  document.getElementById("sidebar").style.left = "-260px";
+}
+</script>
+<p class="sub">
+  Moto Gear Rent — це сервіс оренди мотоекіпіровки для безпечної та комфортної їзди.  
+  <br><br>
+  У нас зібрані всі необхідні елементи захисту — від шоломів до повного комплекту екіпірування для міста, траси та бездоріжжя.  
+  <br><br>
+  Якщо тобі потрібен базовий захист — обирай шолом, рукавиці та легкі елементи екіпіровки для коротких поїздок.  
+  <br>
+  Це ідеальний варіант для міста та прокатних поїздок.  
+  <br><br>
+  Для більш серйозної їзди ми пропонуємо мотокуртки з захистом, наколінники та посилені рукавиці.  
+  <br>
+  Вони допомагають зменшити ризик травм і підвищують комфорт під час руху.  
+  <br><br>
+  Якщо ти плануєш активну їзду або бездоріжжя — краще обрати повний комплект екіпіровки з захистом спини, плечей та колін.  
+  <br>
+  Це максимальний рівень безпеки для складних умов.  
+  <br><br>
+  Уся екіпіровка проходить перевірку перед видачею та повністю готова до використання.  
+  <br>
+  Вона чиста, справна та відповідає стандартам безпеки.  
+  <br><br>
+  Ми радимо не економити на захисті — правильна екіпіровка напряму впливає на твою безпеку.  
+  <br>
+  Краще мати повний захист, ніж ризикувати під час поїздки.  
+  <br><br>
+  Якщо не знаєш, що обрати — ми допоможемо підібрати екіпіровку під твій стиль їзди та транспорт.  
+  <br><br>
+  Moto Gear Rent — це впевненість, комфорт і безпека на кожній поїздці.  
+  <br>
+  Обирай екіпіровку, бронюй і катайся без ризику 🚀
+</p>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Honda Dio 27</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/dio27.jpg">
+
+  <div class="bike-info">
+    <h1>Honda Dio 27</h1>
+
+    <p>650 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Honda Dio 27
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Honda Dio 27</h3>
+
+  <p>
+    Honda Dio 27 — це друге покоління однієї з найпопулярніших серій скутерів у світі, яке випускалося з початку 90-х років.
+  </p>
+
+  <p>
+    Саме ця модель стала «золотим стандартом» завдяки простоті, надійності та дешевому обслуговуванню.
+  </p>
+
+  <p>
+    В Україні Dio 27 дуже популярна серед новачків, бо її легко ремонтувати, а запчастини доступні практично всюди.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики:<br>
+    Двигун: 49.9 см³, 2-тактний (AF18E)<br>
+    Потужність: 7.0 к.с. при 7000 об/хв<br>
+    Охолодження: примусове повітряне<br>
+    Запуск: електростартер / кік-стартер<br>
+    Трансмісія: варіатор (автомат)<br>
+    Колеса: 10 дюймів (сталеві)<br>
+    Гальма: барабанні<br>
+    Вага: 65 кг<br>
+    Бак: 5.0 л<br>
+    Витрата: 1.8 – 2.5 л / 100 км<br>
+    Максимальна швидкість: 60 км/год
+  </p>
+</div>

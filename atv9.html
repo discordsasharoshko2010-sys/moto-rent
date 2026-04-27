@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Yamaha Grizzly 700</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="quad.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/atv9.jpg">
+
+  <div class="bike-info">
+    <h1>Yamaha Grizzly 700</h1>
+
+    <p>1900 грн / день</p>
+    <p>Стан: преміум / надійний</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<!-- ІСТОРІЯ -->
+<div class="history">
+  <h3>📖 Історія квадроцикла — Yamaha Grizzly 700</h3>
+
+  <p>
+    Yamaha Grizzly 700 — це один із найнадійніших утилітарних квадроциклів у світі,
+    який відомий своєю витривалістю, простотою та легендарною японською якістю.
+  </p>
+
+  <p>
+    Модель створена для роботи в найважчих умовах: ліс, болото, гори та глибокий сніг.
+    Вона широко використовується як у туризмі, так і в господарських задачах.
+  </p>
+
+  <p>
+    Grizzly 700 має повний привід 4x4 з блокуванням диференціала,
+    електропідсилювач керма та автоматичну трансмісію CVT, що робить керування максимально простим.
+  </p>
+
+  <p>
+    В Україні цей квадроцикл цінують за його «невбиваність» та довговічність —
+    це один із найкращих виборів серед японських ATV.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 686 см³, 1-циліндровий, 4-тактний</li>
+    <li>Потужність: ~50 к.с.</li>
+    <li>Привід: 2WD / 4WD з блокуванням</li>
+    <li>Трансмісія: CVT (варіатор)</li>
+    <li>Охолодження: рідинне</li>
+    <li>Підсилювач керма: EPS</li>
+    <li>Підвіска: незалежна</li>
+    <li>Гальма: дискові гідравлічні</li>
+    <li>Вага: ~320 кг</li>
+    <li>Бак: ~18 л</li>
+    <li>Максимальна швидкість: ~90 км/год</li>
+  </ul>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🛞 Yamaha Grizzly 700
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  });
+
+  alert("Заявка відправлена 🚀");
+  closeModal();
+}
+</script>
+
+</body>
+</html>

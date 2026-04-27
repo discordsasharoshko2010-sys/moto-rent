@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Geon Dakar 300</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/d300.jpg">
+
+  <div class="bike-info">
+    <h1>Geon Dakar 300</h1>
+
+    <p>1050 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Geon Dakar 300
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Geon Dakar 300</h3>
+
+  <p>
+    Geon Dakar 300 створювався як більш потужна та витривала версія ралійно-туристичної лінійки Dakar,
+    орієнтована на райдерів, яким потрібен універсальний мотоцикл для довгих поїздок і змішаних умов.
+    Модель поєднує в собі простоту ендуро та елементи туристичного комфорту.
+  </p>
+
+  <p>
+    У порівнянні з молодшими 250-кубовими версіями, Dakar 300 отримав кращу тягу на низах,
+    більш стабільну поведінку на трасі та відчутно впевненішу роботу під навантаженням.
+    Це робить його більш придатним для подорожей із багажем та тривалих маршрутів.
+  </p>
+
+  <p>
+    Головною особливістю моделі є одноциліндровий двигун Zongshen (частіше 174MN / 177MM у 300-кубовій конфігурації),
+    який забезпечує рівномірну тягу, простоту конструкції та високу ремонтопридатність.
+    У поєднанні з 21/18 колесами, довгохідною підвіскою та туристичною геометрією рами
+    мотоцикл добре почувається як на ґрунті, так і на асфальті.
+  </p>
+
+  <p>
+    В Україні Geon Dakar 300 цінують як «універсальний туристичний ендуро»: він достатньо легкий для бездоріжжя,
+    але при цьому комфортний для тривалих поїздок, що робить його популярним серед мандрівників.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 270–300 см³, 1-циліндровий, 4-тактний (Zongshen 174MN / 177MM)</li>
+    <li>Потужність: ~22 – 25 к.с.</li>
+    <li>Крутний момент: ~22 – 24 Нм</li>
+    <li>Охолодження: повітряне або масляно-повітряне</li>
+    <li>Трансмісія: 5- або 6-ступенева механіка (залежно від версії)</li>
+    <li>Запуск: електростартер + кікстартер</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Колеса: 21" / 18" — спиці</li>
+    <li>Вага: ~120 – 130 кг</li>
+    <li>Бак: ~8 – 10 л</li>
+    <li>Витрата: ~3.2 – 3.8 л / 100 км</li>
+    <li>Максимальна швидкість: ~115 – 125 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

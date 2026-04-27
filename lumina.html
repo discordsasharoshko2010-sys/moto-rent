@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Maxter Lumina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/lumina.jpg">
+
+  <div class="bike-info">
+    <h1>Maxter Lumina</h1>
+
+    <p>900 грн / день</p>
+    <p>Стан: відмінний</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Maxter Lumina
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Maxxter Lumina</h3>
+
+  <p>
+    Maxxter Lumina — це сучасний електричний скутер, який став популярним в Україні як
+    екологічний та зручний міський транспорт.
+  </p>
+
+  <p>
+    Він створений для щоденних поїздок у місті без використання пального,
+    що робить його економним та простим в експлуатації.
+  </p>
+
+  <p>
+    Скутер оснащений двигуном потужністю 1500 Вт і розвиває швидкість до 45 км/год.
+    Запас ходу становить приблизно 60–80 км на одному заряді, а зарядка займає 6–8 годин.
+  </p>
+
+  <p>
+    Колеса діаметром 16 дюймів забезпечують стабільність, а максимальне навантаження
+    досягає 200 кг, що робить модель універсальною для різних користувачів.
+  </p>
+
+  <p>
+    Maxxter Lumina — це частина лінійки електротранспорту, орієнтованої на економію,
+    комфорт і екологічність у сучасному місті.
+  </p>
+</div>

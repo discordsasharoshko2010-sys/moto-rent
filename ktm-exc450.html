@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>KTM EXC 450</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/exc450.jpg">
+
+  <div class="bike-info">
+    <h1>KTM EXC 450</h1>
+
+    <p>1200 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 KTM EXC 450
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла KTM EXC (Motard)</h3>
+
+  <p>
+    Серія EXC від KTM у виконанні Motard створювалася як професійний гоночний інструмент,
+    перероблений з хард-ендуро для максимально агресивної їзди по асфальту, картодромах та міських «джунглях».
+  </p>
+
+  <p>
+    Це не просто мотоцикл, а безкомпромісний апарат для тих, хто хоче поєднати вибухову потужність кросового мотора
+    з можливістю закладати байк у повороти до підніжок на дорожній гумі.
+  </p>
+
+  <p>
+    Головною особливістю є поєднання неймовірно малої ваги (трохи більше 100 кг) та 17-дюймових коліс на широкій гумі
+    з посиленими гальмами. Це перетворює ендуро-легенду на «міську ракету», яка здатна підніматися на заднє колесо з будь-якої передачі
+    та прощає найжорсткіші стрибки з бордюрів чи сходів.
+  </p>
+
+  <p>
+    В Україні EXC 450 на мотард-колесах — це вибір фанатів стант-райдингу та адреналінових прохватів,
+    які цінують цей байк за його дику динаміку та можливість миттєво змінювати напрямок руху.
+  </p>
+
+  <h4>⚙️ Технічні характеристики (конверсія EXC-F 450):</h4>
+
+  <p>Двигун: 449.9 см³, 1-циліндровий, 4-тактний</p>
+  <p>Потужність: ~53 к.с.</p>
+  <p>Крутний момент: ~45 Нм</p>
+  <p>Охолодження: рідинне</p>
+  <p>Трансмісія: 6-ступенева механіка</p>
+  <p>Запуск: електростартер</p>
+  <p>Гальма: передній диск (до 320 мм) з 4-поршневим супортом</p>
+  <p>Колеса: 17 дюймів (спиці, мотард-ободи)</p>
+  <p>Шини: 120/70-17 (перед), 150/60-17 або 160/60-17 (зад)</p>
+  <p>Вага: ~110 кг (споряджена без пального)</p>
+  <p>Бак: 8.5 – 9.2 л</p>
+  <p>Витрата: ~5–7 л / 100 км (місто)</p>
+  <p>Максимальна швидкість: ~160 – 170 км/год</p>
+</div>
+</body>
+</html>

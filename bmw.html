@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>BMW C400X</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/bmw.jpg">
+
+  <div class="bike-info">
+    <h1>BMW C400X</h1>
+
+    <p>1200 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 BMW C400X
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія BMW C400X</h3>
+
+  <p>
+    BMW C400X з’явився у 2017 році як відповідь BMW на потребу ринку в сучасному середньорозмірному скутері.
+    Це не просто транспорт — це технологічний міський гаджет.
+  </p>
+
+  <p>
+    Дизайн натхненний великими мотоциклами BMW GS-серії, що робить його агресивним і впізнаваним у місті.
+  </p>
+
+  <p>
+    Модель створена для тих, хто хоче комфорт скутера, але динаміку справжнього мотоцикла.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики:<br>
+    Двигун: 350 см³, 1-циліндровий, 4-тактний (інжектор)<br>
+    Потужність: 34 к.с. при 7500 об/хв<br>
+    Крутний момент: 35 Нм<br>
+    Охолодження: рідинне<br>
+    Трансмісія: CVT (варіатор)<br>
+    Гальма: дискові (передні дві диски) + ABS<br>
+    Колеса: 15" спереду / 14" ззаду (литі)<br>
+    Бак: 12.8 л<br>
+    Витрата: ~3.5 л / 100 км<br>
+    Максимальна швидкість: 139 км/год (електронне обмеження)<br>
+    Вага: 204 кг
+  </p>
+</div>

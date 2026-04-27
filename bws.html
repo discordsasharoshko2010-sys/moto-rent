@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Yamaha BWS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/bws.jpg">
+
+  <div class="bike-info">
+    <h1>Yamaha BWS</h1>
+
+    <p>800 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Yamaha BWS
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Telegram response:", data);
+
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram: " + data.description);
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Запит не пройшов ❌");
+  });
+}
+</script>
+<div class="history">
+  <h3>📖 Історія Yamaha BWS</h3>
+
+  <p>
+    Yamaha BWS (Bi-Wheel Style) з’явилася наприкінці 80-х і одразу стала хітом серед міських та позашляхових скутерів.
+  </p>
+
+  <p>
+    Головна ідея моделі — скутер на широких колесах, який не боїться поганих доріг, піску чи багнюки.
+  </p>
+
+  <p>
+    Його впізнають по двох круглих фарах і міцній рамі, яка витримує активну їзду та тюнінг.
+  </p>
+
+  <p>
+    В Україні Yamaha BWS став популярним серед тих, хто любить їздити не тільки по асфальту, а й по бездоріжжю.
+  </p>
+
+  <p>
+    ⚙️ Технічні характеристики:<br>
+    Двигун: 49 см³ або 101 см³ (2-тактний Minarelli)<br>
+    Охолодження: повітряне<br>
+    Запуск: електростартер / кік-стартер<br>
+    Трансмісія: варіатор (автомат)<br>
+    Колеса: 10 дюймів, широкі позашляхові<br>
+    Гальма: передні дискові, задні барабанні<br>
+    Підвіска: посилена телескопічна + задній амортизатор<br>
+    Вага: 85–95 кг<br>
+    Бак: 5.7 – 6 л<br>
+    Витрата: 3 – 4 л / 100 км
+  </p>
+</div>

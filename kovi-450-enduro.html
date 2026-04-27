@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Kovi 450 Enduro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/350end.jpg">
+
+  <div class="bike-info">
+    <h1>Kovi 450 Enduro</h1>
+
+    <p>1200 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Kovi 450 Enduro
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Kovi 450 Enduro</h3>
+
+  <p>
+    Kovi 450 Enduro створювався як повноцінний спортивний ендуро-байк для досвідчених райдерів,
+    які потребують максимальної тяги, витривалості та контролю на складному бездоріжжі.
+    Це вже техніка рівня аматорських змагань та хард-ендуро тренувань.
+  </p>
+
+  <p>
+    Модель орієнтована на агресивну експлуатацію: круті підйоми, кам’янисті траси, лісові секції та затяжні піщані ділянки.
+    Завдяки потужному двигуну та легкому шасі мотоцикл демонструє високу стабільність навіть у складних умовах.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 450 см³, 1-циліндровий, 4-тактний (Zongshen / NC450)</li>
+    <li>Потужність: ~42–48 к.с.</li>
+    <li>Крутний момент: ~40–45 Нм</li>
+    <li>Охолодження: рідинне (подвійний радіатор)</li>
+    <li>Трансмісія: 6-ступенева механіка</li>
+    <li>Запуск: електростартер</li>
+    <li>Гальма: гідравлічні дискові передні та задні</li>
+    <li>Підвіска: повністю регульована (довгохідна)</li>
+    <li>Колеса: 21 дюйм (перед), 18 дюймів (зад) — посилені спиці</li>
+    <li>Шини: агресивний крос/ендуро протектор</li>
+    <li>Вага: ~115–125 кг</li>
+    <li>Бак: ~8–10 л</li>
+    <li>Витрата: 3.8 – 4.8 л / 100 км</li>
+    <li>Максимальна швидкість: ~140–150 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

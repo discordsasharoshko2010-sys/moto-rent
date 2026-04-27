@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>CFMOTO CFORCE 625</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="quad.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/atv4.jpg">
+
+  <div class="bike-info">
+    <h1>CFMOTO CFORCE 625</h1>
+
+    <p>1300 грн / день</p>
+    <p>Стан: відмінний</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<!-- ІСТОРІЯ -->
+<div class="history">
+  <h3>📖 Історія квадроцикла — CFMOTO CFORCE 625</h3>
+
+  <p>
+    CFMOTO CFORCE 625 — це потужний середньокубатурний квадроцикл,
+    який займає золоту середину між легкими утилітарними моделями та важкими туристичними ATV.
+  </p>
+
+  <p>
+    Він створений для універсального використання: бездоріжжя, полювання, риболовля та активний відпочинок.
+    Завдяки збалансованій потужності та міцній конструкції він став одним із найпопулярніших у своєму класі.
+  </p>
+
+  <p>
+    CFORCE 625 має повний привід 4x4 з блокуванням диференціала,
+    що дозволяє впевнено долати складні ділянки, включаючи болото, каміння та сніг.
+  </p>
+
+  <p>
+    В Україні цей квадроцикл цінують за його надійність, тягу та комфорт —
+    це ідеальний варіант для тих, хто хоче більше потужності без переходу в важкий преміум-клас.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 580–625 см³, 1-циліндровий, 4-тактний</li>
+    <li>Потужність: ~41–45 к.с.</li>
+    <li>Привід: 2WD / 4WD з блокуванням</li>
+    <li>Трансмісія: CVT (варіатор)</li>
+    <li>Охолодження: рідинне</li>
+    <li>Підвіска: незалежна</li>
+    <li>Гальма: дискові гідравлічні</li>
+    <li>Вага: ~370 кг</li>
+    <li>Бак: ~18 л</li>
+    <li>Максимальна швидкість: ~95 км/год</li>
+  </ul>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🛞 CFMOTO CFORCE 625
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  });
+
+  alert("Заявка відправлена 🚀");
+  closeModal();
+}
+</script>
+
+</body>
+</html>

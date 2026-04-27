@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Loncin XR250</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/xr250.jpg">
+
+  <div class="bike-info">
+    <h1>Loncin XR250</h1>
+
+    <p>1000 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Loncin XR250
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Loncin XR250 (LX250GY-3)</h3>
+
+  <p>
+    Серія XR від Loncin створювалася як лінійка універсальних дуал-спорт мотоциклів, що поєднують у собі надійність дорожніх моделей та прохідність легких ендуро.
+  </p>
+
+  <p>
+    Loncin LX250GY-3 (XR250) став одним із найпопулярніших мотоциклів в Україні завдяки своїй збалансованості: він достатньо комфортний для щоденних поїздок містом і водночас готовий до серйозних випробувань на бездоріжжі.
+  </p>
+
+  <p>
+    Головною особливістю моделі є двигун RE250 з 6-ступеневою коробкою передач та балансувальним валом. Це забезпечує мінімальні вібрації та плавність ходу, що рідко зустрічається в цьому класі.
+  </p>
+
+  <p>
+    Потужна перевернута вилка та задній моноамортизатор з прогресією дозволяють м'яко проходити нерівності, не втрачаючи контролю над байком.
+  </p>
+
+  <p>
+    В Україні цей мотоцикл цінують за його «всеїдність» та якість збірки: він вважається одним із найнадійніших серед китайських 250-ток, пропонуючи райдеру високий рівень комфорту як на асфальті, так і в лісі.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 249 см³, 1-циліндровий, 4-тактний (RE250)</li>
+    <li>Потужність: 18 к.с. при 8500 об/хв</li>
+    <li>Крутний момент: 17.2 Нм при 6000 об/хв</li>
+    <li>Охолодження: повітряне (масляний радіатор у деяких версіях)</li>
+    <li>Трансмісія: 6-ступенева механіка</li>
+    <li>Запуск: електростартер</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Колеса: 21" (перед), 18" (зад) — спицеві</li>
+    <li>Шини: універсальний ендуро-протектор</li>
+    <li>Вага: 145 кг (споряджена)</li>
+    <li>Бак: 9 л</li>
+    <li>Витрата: 2.7 – 3.2 л / 100 км</li>
+    <li>Максимальна швидкість: ~115 – 120 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

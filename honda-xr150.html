@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Honda XR150</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/xr150.jpg">
+
+  <div class="bike-info">
+    <h1>Honda XR150</h1>
+
+    <p>900 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Honda XR150
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла</h3>
+
+  <p>
+    Серія XR від Honda створювалася як лінійка невбиваних позашляхових мотоциклів, що поєднують простоту конструкції та здатність долати будь-яке бездоріжжя.
+    XR150L став логічним продовженням популярної XR125, отримавши двигун більшого об’єму та ще більшу універсальність для міста, села й легкого бездоріжжя.
+    Головною особливістю моделі є надзвичайна надійність повітряного охолодження та довгохідна підвіска, яка «ковтає» нерівності дороги.
+    В Україні цей мотоцикл вважається одним із найкращих бюджетних ендуро для щоденного використання та мототуризму.
+  </p>
+
+  <p>
+    ⚙️ <b>Технічні характеристики:</b><br>
+    Двигун: 149 см³, 1-циліндровий, 4-тактний<br>
+    Потужність: 12.1 к.с. при 7750 об/хв<br>
+    Крутний момент: 12.5 Нм при 6000 об/хв<br>
+    Охолодження: повітряне<br>
+    Трансмісія: 5-ступенева механіка<br>
+    Запуск: електростартер (та кікстартер у деяких версіях)<br>
+    Гальма: дискові передні та барабанні задні<br>
+    Колеса: 19" перед, 17" зад (спиці)<br>
+    Вага: 129 кг<br>
+    Бак: 12 л<br>
+    Витрата: 2.2–2.5 л / 100 км<br>
+    Макс. швидкість: ~105–110 км/год
+  </p>
+</div>
+</body>
+</html>

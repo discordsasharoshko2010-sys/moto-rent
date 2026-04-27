@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Loncin Rally 300</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/rally300.jpg">
+
+  <div class="bike-info">
+    <h1>Loncin Rally 300</h1>
+
+    <p>1050 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Loncin Rally 300
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Loncin (VOGE) 300GY Rally</h3>
+
+  <p>
+    Серія Rally від Loncin (VOGE) створювалася як ідеальний інструмент для справжніх пригод,
+    натхненний легендарними ралійними болідами «Дакару».
+    Це мотоцикл, розрахований на довгі дистанції та змішані умови експлуатації — від шосе до важкого бездоріжжя.
+  </p>
+
+  <p>
+    Loncin GY300 (VOGE 300GY Rally) став відповіддю на запит райдерів, яким потрібен легкий,
+    але витривалий байк із заводською підготовкою до подорожей.
+    Його конструкція орієнтована на універсальність: комфорт на трасі та впевненість у лісі чи піску.
+  </p>
+
+  <p>
+    Головною особливістю моделі став двигун YF300 — одноциліндровий агрегат із рідинним охолодженням,
+    4 клапанами та балансувальним валом. Він забезпечує рівну тягу, стабільну роботу на високих обертах
+    та мінімальні вібрації. У поєднанні з розвиненим вітрозахистом, ABS та туристичним оснащенням
+    мотоцикл одразу готовий до подорожей.
+  </p>
+
+  <p>
+    В Україні цей байк цінують за його туристичний потенціал: він комфортніший за класичні ендуро на трасі,
+    але легший і прохідніший за важкі тур-ендуро, що робить його універсальним вибором для мандрівників.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 292.4 см³, 1-циліндровий, 4-тактний (YF300)</li>
+    <li>Потужність: 29 к.с. при 9000 об/хв</li>
+    <li>Крутний момент: 25 Нм при 7000 об/хв</li>
+    <li>Охолодження: рідинне (водяне)</li>
+    <li>Трансмісія: 6-ступенева механіка</li>
+    <li>Гальма: дискові передні та задні з ABS (Continental)</li>
+    <li>Колеса: 21" / 18" — спиці</li>
+    <li>Вага: 158 кг (споряджена)</li>
+    <li>Бак: 11 л</li>
+    <li>Витрата: 3.2 – 3.6 л / 100 км</li>
+    <li>Максимальна швидкість: ~135 – 140 км/год</li>
+  </ul>
+</div>
+</body>
+</html>

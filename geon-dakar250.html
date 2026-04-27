@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Geon Dakar 250</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="moto.html" class="back">⬅ Назад</a>
+
+<div class="bike-box">
+
+  <img src="images/d250.jpg">
+
+  <div class="bike-info">
+    <h1>Geon Dakar 250</h1>
+
+    <p>1100 грн / день</p>
+    <p>Стан: хороший</p>
+    <p>Телефон: 099-000-00-00</p>
+
+    <button class="book-btn" onclick="openModal()">Забронювати</button>
+  </div>
+
+</div>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <h3>Бронювання</h3>
+
+    <input id="name" placeholder="Ім’я">
+    <input id="phone" placeholder="Телефон">
+
+    <button class="book-btn" onclick="saveBooking()">Відправити</button>
+
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function saveBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Заповни всі поля");
+    return;
+  }
+
+  let text =
+`🔥 НОВА ЗАЯВКА
+🏍 Geon Dakar 250
+👤 Ім'я: ${name}
+📞 Телефон: ${phone}`;
+
+  let token = "8705015670:AAGBEiVAWJnG1-DPVCQHbvnw3Wzdz97sZW4";
+  let chat_id = "1659082661";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      alert("Заявка відправлена 🚀");
+      closeModal();
+    } else {
+      alert("Помилка Telegram");
+    }
+  })
+  .catch(() => alert("Помилка запиту ❌"));
+}
+</script>
+<div class="history">
+  <h3>📖 Історія мотоцикла — Geon Dakar 250</h3>
+
+  <p>
+    Geon Dakar 250 створювався як універсальний ендуро-байк, натхненний ралійною концепцією
+    довгих дистанцій і витривалості. Модель орієнтована на райдерів, яким потрібен надійний мотоцикл
+    для змішаних умов: від лісових маршрутів до тривалих поїздок по асфальту.
+  </p>
+
+  <p>
+    На відміну від більш спортивних X-Road, серія Dakar робить акцент на стабільності та комфорті.
+    Це «спокійніший» ендуро, який краще підходить для подорожей, навчання та щоденного використання,
+    зберігаючи при цьому достатню прохідність для бездоріжжя.
+  </p>
+
+  <p>
+    Головною особливістю Geon Dakar 250 є перевірений одноциліндровий двигун Zongshen
+    (зазвичай 172FMM або 177MM залежно від модифікації), який відомий своєю простотою, витривалістю
+    та рівною тягою на низьких обертах. У поєднанні з 21/18 колесами та довгохідною підвіскою
+    мотоцикл демонструє передбачувану поведінку навіть на складному рельєфі.
+  </p>
+
+  <p>
+    В Україні цей мотоцикл цінують за «туристичний» характер серед бюджетних ендуро:
+    він простий в обслуговуванні, недорогий у ремонті та підходить як для новачків,
+    так і для райдерів, які хочуть універсальний байк без зайвої складності.
+  </p>
+
+  <h4>⚙️ Технічні характеристики:</h4>
+
+  <ul>
+    <li>Двигун: 223–250 см³, 1-циліндровий, 4-тактний (Zongshen 172FMM / 177MM)</li>
+    <li>Потужність: ~17 – 21 к.с.</li>
+    <li>Крутний момент: ~17 – 18 Нм</li>
+    <li>Охолодження: повітряне або масляно-повітряне</li>
+    <li>Трансмісія: 5-ступенева механіка</li>
+    <li>Запуск: електростартер + кікстартер</li>
+    <li>Гальма: дискові передні та задні</li>
+    <li>Колеса: 21" / 18" — спиці</li>
+    <li>Вага: ~115 – 125 кг</li>
+    <li>Бак: ~7 – 9 л</li>
+    <li>Витрата: ~3.0 – 3.5 л / 100 км</li>
+    <li>Максимальна швидкість: ~105 – 115 км/год</li>
+  </ul>
+</div>
+</body>
+</html>
